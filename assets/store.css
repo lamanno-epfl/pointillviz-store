@@ -1233,7 +1233,8 @@ body.st-page--soon { display: flex; flex-direction: column; }
 
 .st-pub-hero { padding-block: clamp(18px, 2vw, 28px) clamp(4px, 1vw, 12px); }
 /* Behind the title, across the whole window: a faint field of points under a glow. */
-.pb-hero { position: relative; overflow: hidden; isolation: isolate; }
+.pb-hero { position: relative; overflow: hidden; isolation: isolate; padding-bottom: clamp(28px, 3.5vw, 56px); }
+.pb-hero + .pb-sec { margin-top: clamp(28px, 3.5vw, 48px); }
 .pb-hero::before {
   content: "";
   position: absolute;
@@ -1244,7 +1245,11 @@ body.st-page--soon { display: flex; flex-direction: column; }
     radial-gradient(50% 90% at 86% 24%, color-mix(in srgb, var(--pv-violet) 16%, transparent) 0, transparent 70%),
     radial-gradient(40% 80% at 66% 76%, color-mix(in srgb, var(--pv-accent) 12%, transparent) 0, transparent 70%),
     radial-gradient(circle, color-mix(in srgb, var(--pv-text) 16%, transparent) 1px, transparent 1.6px) 0 0 / 16px 16px;
-  mask-image: linear-gradient(100deg, transparent 28%, #000 72%);
+  /* In from the left, and in and out at the top and the bottom: no edge anywhere. */
+  -webkit-mask-image: linear-gradient(100deg, transparent 28%, #000 72%), linear-gradient(180deg, transparent 0, #000 16%, #000 50%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(100deg, transparent 28%, #000 72%), linear-gradient(180deg, transparent 0, #000 16%, #000 50%, transparent 100%);
+  mask-composite: intersect;
 }
 .st-pub-hero__title { margin-top: 16px; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); }
 .st-pub-hero .pv-lede { margin-top: 14px; max-width: 46ch; }
