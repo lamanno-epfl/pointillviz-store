@@ -1231,19 +1231,20 @@ body.st-page--soon { display: flex; flex-direction: column; }
 .pb code { font-family: var(--pv-font-mono); font-size: 0.92em; }
 .pb p code, .pb li code { color: var(--pv-edition); }
 
-.st-pub-hero { position: relative; padding-block: clamp(18px, 2vw, 28px) 0; isolation: isolate; }
-/* Behind the title: a faint field of points under a glow of the store's accent. */
-.st-pub-hero::before {
+.st-pub-hero { padding-block: clamp(18px, 2vw, 28px) clamp(4px, 1vw, 12px); }
+/* Behind the title, across the whole window: a faint field of points under a glow. */
+.pb-hero { position: relative; overflow: hidden; isolation: isolate; }
+.pb-hero::before {
   content: "";
   position: absolute;
-  inset: -40px var(--pv-gutter) -24px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 90% at 88% 20%, color-mix(in srgb, var(--pv-violet) 16%, transparent) 0, transparent 70%),
-    radial-gradient(50% 80% at 70% 70%, color-mix(in srgb, var(--pv-accent) 12%, transparent) 0, transparent 70%),
+    radial-gradient(50% 90% at 86% 24%, color-mix(in srgb, var(--pv-violet) 16%, transparent) 0, transparent 70%),
+    radial-gradient(40% 80% at 66% 76%, color-mix(in srgb, var(--pv-accent) 12%, transparent) 0, transparent 70%),
     radial-gradient(circle, color-mix(in srgb, var(--pv-text) 16%, transparent) 1px, transparent 1.6px) 0 0 / 16px 16px;
-  mask-image: linear-gradient(100deg, transparent 30%, #000 75%);
+  mask-image: linear-gradient(100deg, transparent 28%, #000 72%);
 }
 .st-pub-hero__title { margin-top: 16px; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); }
 .st-pub-hero .pv-lede { margin-top: 14px; max-width: 46ch; }
@@ -1377,7 +1378,7 @@ body.st-page--soon { display: flex; flex-direction: column; }
 .pb-kinds li:nth-child(6n+6) { --k: var(--pv-orange); }
 .pb-returns { display: grid; grid-template-columns: minmax(0, 1352fr) minmax(0, 752fr); gap: 16px; margin-top: 20px; }
 .pb-returns figure, .pb-maps { overflow: hidden; border-radius: var(--pv-radius-lg); background: #000; }
-.pb-returns img, .pb-maps img, .pb-agent__form img { display: block; width: 100%; height: auto; }
+.pb-returns img, .pb-maps img { display: block; width: 100%; height: auto; }
 @media (hover: hover) and (pointer: fine) {
   .pb-returns img { transition: transform 700ms var(--pv-ease-out); }
   .pb-returns figure:hover img { transform: scale(1.025); }
@@ -1535,8 +1536,7 @@ body.st-page--soon { display: flex; flex-direction: column; }
 .pb-out__kind { display: block; margin-bottom: 4px; font: 500 0.8125rem / 1 var(--pv-font-mono); color: var(--pb-tone); }
 .pb-example__get { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-/* Or ask the assistant: the request types itself, then the form and the maps. */
-.pb-agent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 22px; }
+/* Ask your AI assistant: the request and the guide flow into the orb, out comes a form. */
 .pb-prompt {
   position: relative;
   margin: 0;
@@ -1570,8 +1570,195 @@ body.st-page--soon { display: flex; flex-direction: column; }
   animation: pb-caret 0.9s steps(1) infinite;
 }
 @keyframes pb-caret { 50% { opacity: 0; } }
-.pb-agent__form { overflow: hidden; border-radius: var(--pv-radius-lg); background: #000; }
-.pb-maps { margin-top: 16px; }
+.pb-maps { margin-top: 18px; }
+
+.pb-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(36px, 0.3fr) auto minmax(36px, 0.3fr) minmax(0, 1fr);
+  align-items: center;
+  margin-top: 24px;
+}
+.pb-flow__in { display: grid; gap: 12px; }
+.pb-doc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius-lg);
+  background: var(--pv-surface);
+  transition: border-color var(--pv-dur-hover) ease, background-color var(--pv-dur-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pb-doc:hover { border-color: color-mix(in srgb, var(--pb-tone) 55%, transparent); background: color-mix(in srgb, var(--pb-tone) 7%, var(--pv-surface)); }
+}
+/* A page with a folded corner, its lines drawn as bars. */
+.pb-doc__page {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  width: 42px;
+  height: 52px;
+  padding: 12px 8px 8px;
+  border-radius: 5px;
+  background: linear-gradient(225deg, color-mix(in srgb, var(--pb-tone) 70%, #fff) 0 9px, #ECE6DA 9px);
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+}
+.pb-doc__page i { height: 3px; border-radius: 2px; background: rgba(6, 7, 13, 0.34); }
+.pb-doc__page i:nth-child(1) { width: 62%; background: color-mix(in srgb, var(--pb-tone) 75%, #06070D); }
+.pb-doc__page i:nth-child(3) { width: 84%; }
+.pb-doc__page i:nth-child(5) { width: 56%; }
+.pb-doc__name { display: block; font: 600 0.9375rem / 1.25 var(--pv-font-mono); color: var(--pv-text); }
+.pb-doc__line { display: block; margin-top: 3px; font-size: 0.9375rem; color: var(--pv-text-2); }
+
+/* A wire of points moving towards the arrowhead. */
+.pb-wire {
+  position: relative;
+  height: 2px;
+  margin-inline: 12px 16px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--pb-tone) 85%, transparent) 1.3px, transparent 1.9px) 0 50% / 10px 4px repeat-x;
+  animation: pb-wire 1.1s linear infinite;
+}
+.pb-wire::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--pb-tone);
+  border-right: 2px solid var(--pb-tone);
+  transform: translateY(-50%) rotate(45deg);
+}
+@keyframes pb-wire { to { background-position: 10px 50%; } }
+@keyframes pb-wire-down { to { background-position: 50% 10px; } }
+@media (prefers-reduced-motion: reduce) { .pb-wire { animation: none; } }
+
+.pb-flow__agent { display: grid; justify-items: center; gap: 12px; }
+/* The assistant's orb, as PointillViz draws it while an agent works (publish.js mounts it; the
+   still dots stand in until then, and stay without scripts). */
+.pb-orb {
+  display: block;
+  width: 116px;
+  height: 116px;
+  padding: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 8, 16, 0.95) 0 58%, rgba(10, 8, 16, 0) 71%);
+  box-shadow: 0 0 44px -8px color-mix(in srgb, var(--pb-tone) 75%, transparent);
+}
+.pb-orb > svg, .pb-orb > canvas { display: block; width: 100% !important; height: 100% !important; }
+.pb-orb.is-live > .pb-orb__still { display: none; }
+.pb-flow__label {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--pv-mint) 75%, transparent);
+  border-radius: var(--pv-radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--pv-mint);
+}
+
+/* The form it generates, drawn rather than captured: its rows arrive one after another. */
+.pb-form {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--pv-line-2);
+  border-radius: var(--pv-radius-lg);
+  background: linear-gradient(180deg, var(--pv-surface-2), var(--pv-surface));
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.pb-form__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pv-line-soft);
+  font: 600 0.8125rem / 1 var(--pv-font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-text);
+}
+.pb-form__head i { flex: 1; height: 2px; background: radial-gradient(circle, var(--pv-text-3) 0.8px, transparent 1.2px) 0 50% / 6px 2px repeat-x; }
+.pb-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 12px;
+  transition: opacity 420ms ease, transform 420ms var(--pv-ease-out);
+  transition-delay: calc(var(--n) * 220ms + 250ms);
+}
+.pb-form__label { grid-column: 1 / -1; font-size: 0.875rem; color: var(--pv-text-2); }
+.pb-form__track { position: relative; height: 6px; border-radius: 3px; background: var(--pv-surface-3); }
+.pb-form__track b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2E6BFF, #4C8DFF);
+  transition: width 900ms var(--pv-ease-out);
+  transition-delay: calc(var(--n) * 220ms + 480ms);
+}
+.pb-form__track b::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #4C8DFF;
+  box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.25);
+}
+.pb-form__val {
+  min-width: 46px;
+  padding: 5px 8px;
+  border: 1px solid var(--pv-line);
+  border-radius: 6px;
+  font: 500 0.8125rem / 1 var(--pv-font-mono);
+  text-align: end;
+  color: var(--pv-text);
+}
+.pb-form__run {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-top: 16px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: var(--pv-mint);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pv-ink-0);
+  transition: opacity 420ms ease 1.15s;
+}
+/* Before it comes into view (publish.js): rows waiting, sliders at zero, no Run. */
+.pb-form.is-wait .pb-form__row { opacity: 0; transform: translateY(6px); }
+.pb-form.is-wait .pb-form__track b { width: 0; }
+.pb-form.is-wait .pb-form__run { opacity: 0; }
+
+/* What run(ds, params) receives, at the top of the example. */
+.pb-ds { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.3fr); gap: 14px; margin-top: 12px; }
+.pb-ds__card { padding: 16px 18px; border: 1px solid var(--pv-line); border-radius: var(--pv-radius-lg); background: var(--pv-bg); }
+.pb-ds__h { font: 600 1.25rem / 1 var(--pv-font-mono); }
+.pb-ds__h code { font-size: 1em; color: var(--pb-tone); }
+.pb-ds__card > p { margin-top: 8px; font-size: 0.9375rem; color: var(--pv-text-2); text-wrap: pretty; }
+.pb-ds__card pre { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--pv-surface); font: 0.875rem / 1.5 var(--pv-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pb-ds__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; margin-top: 16px; }
+.pb-ds__group:nth-child(1) { --g: var(--pv-gold); }
+.pb-ds__group:nth-child(2) { --g: var(--pv-violet); }
+.pb-ds__group:nth-child(3) { --g: var(--pv-cyan); }
+.pb-ds__group:nth-child(4) { --g: var(--pv-pink); }
+.pb-ds__group:nth-child(5) { --g: var(--pv-mint); }
+.pb-ds__name { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; color: var(--pv-text); }
+.pb-ds__name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--g); box-shadow: 0 0 8px color-mix(in srgb, var(--g) 55%, transparent); }
+.pb-ds__group ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.pb-ds__group li { font-size: 0.875rem; line-height: 1.4; color: var(--pv-text-2); }
+.pb-ds__group li code { display: block; font-size: 0.875rem; color: var(--pv-text); }
+.pb-ds__more { display: inline-block; margin-top: 16px; font-size: 0.9375rem; }
 
 /* The gates: nine points that light up in turn the first time they show. */
 .pb-gates { margin-top: 26px; }
@@ -1672,7 +1859,11 @@ body.st-page--soon { display: flex; flex-direction: column; }
 @media (max-width: 1023.98px) {
   .pb-loop { grid-template-columns: minmax(0, 1fr); }
   .pb-example__body { grid-template-columns: minmax(0, 1fr); }
-  .pb-agent { grid-template-columns: minmax(0, 1fr); }
+  .pb-flow { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pb-flow__in, .pb-form { justify-self: stretch; }
+  .pb-wire { width: 4px; height: 38px; margin: 10px 0 14px; background-position: 50% 0; background-size: 4px 10px; background-repeat: repeat-y; animation-name: pb-wire-down; }
+  .pb-wire::after { right: auto; left: 50%; top: auto; bottom: -5px; transform: translateX(-50%) rotate(135deg); }
+  .pb-ds { grid-template-columns: minmax(0, 1fr); }
 }
 /* Without trigonometry in CSS the steps cannot be placed round the ring: a row instead. */
 @supports not (top: calc(sin(30deg) * 1px)) {

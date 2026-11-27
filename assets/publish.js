@@ -3,10 +3,13 @@
  *   - the spotlight on the figure of a tool's parts, which follows the chosen
  *     part and walks through the parts by itself until the reader picks one;
  *   - the request to the assistant, typed out the first time it comes into view;
+ *   - the assistant's orb, the animated one PointillViz draws while an agent
+ *     works (thinking-orbs-universal, vendored in assets/vendor/);
+ *   - the form it generates, built row by row the first time it comes into view;
  *   - the nine gates, lit in turn the first time they come into view.
  * With reduced motion the spotlight still follows the chosen part, the request
- * is shown whole and the gates are lit at once. Without scripts every panel and
- * the whole figure show.
+ * and the form are shown whole, the orb holds still and the gates are lit at
+ * once. Without scripts every panel, the whole figure and the still orb show.
  */
 (function () {
   'use strict';
@@ -84,6 +87,28 @@
       };
       step();
     }, 0.6);
+  });
+
+  /* ---------------------------------------------- the assistant's orb -- */
+  const orbs = doc.querySelectorAll('[data-orb]');
+  if (orbs.length) {
+    const mount = () => import('./vendor/thinking-orbs-1.1.0/index.js').then((lib) => {
+      orbs.forEach((host) => {
+        try {
+          lib.mountOrb(host, { state: 'working', size: +host.dataset.orb || 96, theme: 'dark' });
+          host.classList.add('is-live');
+        } catch (_) { /* the still dots stay */ }
+      });
+    }).catch(() => { /* the still dots stay */ });
+    if ('requestIdleCallback' in window) requestIdleCallback(mount, { timeout: 2500 });
+    else setTimeout(mount, 800);
+  }
+
+  /* ------------------------------------------ the generated form -- */
+  doc.querySelectorAll('.pb-form').forEach((form) => {
+    if (reduce) return;
+    form.classList.add('is-wait');
+    seen(form, () => requestAnimationFrame(() => form.classList.remove('is-wait')), 0.5);
   });
 
   /* ------------------------------------------------- the gates run -- */
