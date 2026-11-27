@@ -1,0 +1,1454 @@
+/* ==========================================================================
+   store.pointillviz.com · store.css
+   The Tool Store's own parts. Loads after the shared pv.css (assets/pv/),
+   uses its tokens and never restyles its chrome.
+   Its signature, the field of points, is drawn by assets/field.js.
+
+   1  Page and title              6  Tool page: the first screen
+   2  The hero and its field      7  Tool page: views, details, test summary
+   3  The filters panel           8  Readme: prose and formulas
+   4  The plates                  9  Build & publish page
+   5  Empty state, closing band   10 Responsive
+   ========================================================================== */
+
+
+/* 1 · Page and title ======================================================
+   Titles in the face of the homepage and the docs: DM Sans 600, tight. On a
+   large screen the content follows the chrome's scale (--k), as the homepage
+   does, so a page keeps its composition from 1440 × 900 to 2560 × 1440. */
+
+:root {
+  --st-read: #D8D0BF;                          /* running text beside a heading */
+  --st-quiet: #A8A091;                         /* small labels, on the ink at 7.6:1 */
+  --st-hair: rgba(239, 230, 210, 0.1);         /* a rule between rows */
+}
+.st-page { background: var(--pv-bg); }
+.st-title {
+  font-family: var(--pv-font-sans);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+  color: var(--pv-text);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.st-wrap {
+  width: 100%;
+  max-width: calc(var(--pv-page-wide) + 2 * var(--pv-gutter));
+  margin-inline: auto;
+  padding-inline: var(--pv-gutter);
+}
+.st-wrap, .st-hero__in, .st-results__in { zoom: var(--k); }
+.st-keep { display: inline-block; max-width: 100%; }
+.st-empty-line { color: var(--pv-text-2); font-style: italic; }
+
+
+/* 2 · The hero and its field ==============================================
+   A third of the screen, and it stays there: only the tools scroll, under it, so
+   the header and what it shows for a tool are the same at any depth of the page.
+   field.js gathers the points into a tool's artwork inside it. */
+
+:root {
+  --st-hero-h: calc(clamp(196px, 26.2vh, 236px) * var(--k));
+}
+.st-shop { position: relative; }
+.st-hero {
+  position: relative;
+  background: var(--pv-bg);
+}
+.st-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Without canvas: the instrument's faint plate grid, fading towards the tools. */
+.st-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--pv-line) 1px, transparent 1.5px) 0 0 / 16px 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000), linear-gradient(transparent, #000 2%, #000 60%, transparent);
+  mask-image: linear-gradient(90deg, transparent 30%, #000), linear-gradient(transparent, #000 2%, #000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.st-js .st-hero:not(.no-field)::before { content: none; }
+/* The chrome's dotted rule, once tools are passing under it. */
+.st-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+  opacity: 0;
+  transition: opacity var(--pv-dur-ui) ease;
+  pointer-events: none;
+}
+.st-hero.is-stuck::after { opacity: 1; }
+.st-hero__in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: 14px;
+}
+.st-hero__words {
+  grid-area: 1 / 1;
+  align-self: end;
+  min-width: 0;
+  transition: opacity 200ms ease, transform 320ms var(--pv-ease-out);
+}
+.st-hero__title { font-size: clamp(2.625rem, 8vh, 4.5rem); margin-inline-start: -0.02em; }
+.st-hero__how { margin-top: 6px; }
+.st-howto {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9688rem;
+  line-height: 1.5;
+  color: var(--pv-text-2);
+  transition: color var(--pv-dur-hover) ease;
+}
+.st-howto .pv-icon { width: 15px; height: 15px; transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .st-howto:hover { color: var(--pv-text); }
+  .st-howto:hover .pv-icon { transform: translateX(3px); }
+}
+
+/* While the pointer rests on a plate the hero speaks of that tool: its name in the
+   title's place and its whole description under it. */
+.st-now {
+  grid-area: 1 / 1;
+  align-self: end;
+  max-width: min(44em, calc(100% - var(--st-pic-w, 0px) - 32px));
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 160ms ease, transform 280ms var(--pv-ease-out);
+  pointer-events: none;
+}
+.st-now__name {
+  font: 600 clamp(1.75rem, 5vh, 2.625rem) / 1.08 var(--pv-font-sans);
+  letter-spacing: -0.024em;
+  color: var(--pv-text);
+  text-wrap: balance;
+}
+.st-now__desc {
+  margin-top: 7px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--pv-text);
+  text-wrap: pretty;
+  text-shadow: 0 0 10px var(--pv-bg), 0 0 3px var(--pv-bg);
+}
+.st-hero.is-long .st-now__desc { font-size: 0.875rem; line-height: 1.36; }
+.st-hero.is-xlong .st-now__desc { display: none; }
+.st-hero.is-long-name .st-now__name { font-size: 1.5rem; line-height: 1.14; letter-spacing: -0.016em; }
+/* One at a time, so that the two never stand over each other: the words leaving go
+   quickly and the words arriving wait for them. */
+.st-hero:not(.is-preview) .st-now { transition: opacity 80ms ease, transform 80ms ease; }
+.st-hero:not(.is-preview) .st-hero__words { transition: opacity 200ms ease 80ms, transform 320ms var(--pv-ease-out) 80ms; }
+.st-hero.is-preview .st-hero__words { opacity: 0; transform: translateY(-5px); transition: opacity 80ms ease, transform 80ms ease; }
+.st-hero.is-preview .st-now { opacity: 1; transform: none; transition: opacity 160ms ease 80ms, transform 280ms var(--pv-ease-out) 80ms; }
+
+.st-controls {
+  grid-area: 2 / 1;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 80px;
+  padding-block: 12px;
+}
+.st-search { flex: 0 1 440px; width: 440px; max-width: 100%; }
+.st-search .pv-search__input { padding-inline-end: 44px; background: rgba(6, 7, 13, 0.86); }
+.st-search .pv-search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.st-search__kbd { right: 14px; }
+@media (hover: none), (pointer: coarse) {
+  .st-search__kbd { display: none; }
+}
+.st-filterbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 18px 0 15px;
+  border: 1px solid var(--pv-line-2);
+  border-radius: var(--pv-radius-pill);
+  background: rgba(6, 7, 13, 0.86);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--pv-text);
+  transition: border-color var(--pv-dur-hover) ease, background-color var(--pv-dur-hover) ease, transform var(--pv-dur-press) var(--pv-ease-out);
+}
+.st-filterbtn__mark { width: 16px; height: 16px; color: var(--pv-text-2); }
+.st-filterbtn:active { transform: scale(var(--pv-press)); }
+.st-filterbtn[aria-expanded="true"] { border-color: var(--pv-accent); }
+.st-filterbtn[aria-expanded="true"] .st-filterbtn__mark, .st-filterbtn.is-on .st-filterbtn__mark { color: var(--pv-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .st-filterbtn:hover { border-color: color-mix(in srgb, var(--pv-text) 45%, transparent); }
+}
+/* The one sign of a filter in force: small, and a press removes it. */
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  max-width: 240px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--pv-accent-line);
+  border-radius: var(--pv-radius-pill);
+  background: var(--pv-accent-soft);
+  color: var(--pv-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--pv-dur-hover) ease;
+}
+.st-pill__label { overflow: hidden; text-overflow: ellipsis; }
+.st-pill__x { width: 14px; height: 14px; flex: none; }
+.st-pill:active { transform: scale(var(--pv-press)); }
+@media (hover: hover) and (pointer: fine) {
+  .st-pill:hover { border-color: var(--pv-accent); }
+}
+.st-count {
+  font: 500 var(--pv-text-xs) / 1 var(--pv-font-mono);
+  letter-spacing: 0.02em;
+  color: var(--pv-text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 3 · The filters panel ===================================================
+   A legend, not a heap of chips: tags, outputs and the order, each option a point
+   and a word. On a phone it is a sheet from the foot of the screen. */
+
+.st-filters {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 0;
+  z-index: 5;
+  width: min(780px, calc(100vw - 2 * var(--pv-gutter)));
+  padding: 20px 20px 16px;
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius-lg);
+  background: #0D0F1E;
+  box-shadow: var(--pv-shadow-3);
+  transform-origin: 18% 0;
+  animation: st-pop 200ms var(--pv-ease-out);
+}
+@keyframes st-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.st-filters__scrim { display: none; }
+.st-filters__head { display: none; }
+.st-filters__body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
+  gap: 18px 28px;
+}
+.st-filters__h {
+  margin-bottom: 8px;
+  padding-inline-start: 8px;
+  font: 500 var(--pv-text-2xs) / 1.3 var(--pv-font-mono);
+  letter-spacing: var(--pv-track-label);
+  text-transform: uppercase;
+  color: var(--pv-text-3);
+}
+.st-filters__opts { display: grid; gap: 1px; }
+.st-filters__group--tags .st-filters__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+.st-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: start;
+  color: var(--pv-text);
+  transition: background-color var(--pv-dur-hover) ease;
+}
+.st-opt::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pv-text-3);
+  transition: background-color var(--pv-dur-hover) ease, border-color var(--pv-dur-hover) ease;
+}
+.st-opt__label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.st-opt__n {
+  flex: none;
+  font: 400 var(--pv-text-xs) / 1 var(--pv-font-mono);
+  color: var(--pv-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.st-opt[aria-pressed="true"] { font-weight: 600; }
+.st-opt[aria-pressed="true"]::before { background: var(--pv-accent); border-color: var(--pv-accent); }
+.st-opt[aria-pressed="true"] .st-opt__n { color: var(--pv-text-2); }
+.st-opt[data-empty] { color: var(--pv-text-3); }
+.st-opt:active { background: var(--pv-line-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .st-opt:hover { background: var(--pv-tint); }
+}
+
+
+/* 4 · The plates ===========================================================
+   The artwork, edge to edge on its plate, and the name. A plate answers the
+   pointer by enlarging a little inside its frame, its edge lit in the artwork's
+   colour; the description is said once, by the hero. */
+
+.st-results { padding-block: 10px clamp(48px, 6vw, 88px); }
+/* One grid holds the plates and the closing block, which takes what the last row
+   leaves free (store.js says how much). Four to a row; fewer as the screen narrows. */
+.st-grid, .st-results__in {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.2vw, 30px) clamp(14px, 1.5vw, 22px);
+}
+.st-results__in { position: relative; }
+.st-grid { margin: 0; padding: 0; list-style: none; }
+.st-results .st-grid { display: contents; }
+.st-cell { min-width: 0; }
+.st-cell[hidden] { display: none; }
+.st-card { position: relative; display: grid; gap: 11px; border-radius: 12px; color: inherit; }
+.st-card:focus-visible { outline-offset: 4px; }
+.st-card { scroll-margin-block: 72px 24px; }
+.st-card__art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 12 / 7;
+  border-radius: 12px;
+  background: var(--pv-bg-2);
+}
+.st-card__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--pv-ease-out);
+}
+/* The plate's edge, drawn over the picture. Under the pointer it takes the colour of
+   the artwork (store.js), and nothing is printed over the picture itself. */
+.st-card__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--pv-line-soft);
+  transition: box-shadow 220ms ease;
+  pointer-events: none;
+}
+.st-card__name {
+  font-size: 1.0313rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: var(--pv-text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Without JavaScript the description simply stands under the name. With it, the
+   hero says it, and it stays here for screen readers. */
+.st-card__desc { font-size: 0.9375rem; line-height: 1.45; color: var(--pv-text-2); text-wrap: pretty; }
+.st-js .st-card__desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.st-cell:is(:hover, :focus-within) .st-card__art::after { box-shadow: inset 0 0 0 1.5px rgb(var(--st-cell-art, 239 230 210) / 0.7); }
+@media (hover: hover) and (pointer: fine) {
+  .st-cell:hover .st-card__art img { transform: scale(1.022); }
+}
+.st-cell:focus-within .st-card__art img { transform: scale(1.022); }
+.st-card:active .st-card__art img { transform: scale(1.008); transition-duration: var(--pv-dur-press); }
+
+/* A tool that is announced, not published: an empty plate, its name, one line. */
+.st-card__art--soon {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, rgba(239, 230, 210, 0.11) 1px, transparent 1.5px) 0 0 / 14px 12px,
+    linear-gradient(var(--pv-bg-2), var(--pv-bg-2));
+}
+.st-card--soon .st-card__name { color: var(--pv-text-2); }
+.st-card__line { font-size: 0.9375rem; line-height: 1.45; color: var(--pv-text-2); text-wrap: pretty; }
+
+
+/* 5 · Empty state, closing band =========================================== */
+
+.st-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 20px 56px;
+  text-align: center;
+}
+.st-empty[hidden] { display: none; }
+/* An empty plate: a ring of points with nothing inside. */
+.st-empty__plate {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle at center, var(--pv-text-3) 1.1px, transparent 1.6px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 80%, #000 81%, #000 98%, transparent 99%);
+  mask-image: radial-gradient(circle closest-side, transparent 80%, #000 81%, #000 98%, transparent 99%);
+  opacity: 0.8;
+}
+.st-empty__title { font-size: var(--pv-text-h4); font-weight: 600; }
+.st-empty__text { max-width: 44ch; color: var(--pv-text-2); }
+.st-empty .pv-btn { margin-top: 10px; }
+
+/* The closing block: one link and one honest line. Beside the last plates when they
+   leave room, as a slim band of its own when they do not. */
+.st-end {
+  position: relative;
+  grid-column: var(--st-end-col, 1 / -1);
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding-top: 22px;
+}
+.st-end::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
+/* Beside plates it sits on the foot of their artwork: the height of a name above the row's end. */
+.st-end--beside { margin-bottom: 36px; margin-inline-start: clamp(10px, 1.6vw, 26px); }
+.st-end:has(.st-safety:target) { grid-column: 1 / -1; margin-inline-start: 0; }
+.st-end__publish {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--pv-text);
+}
+.st-end__publish .pv-icon { width: 17px; height: 17px; color: var(--pv-text-2); transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .st-end__publish:hover .pv-icon { transform: translateX(3px); }
+}
+.st-safety { min-width: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--pv-text-2); scroll-margin-top: 170px; }
+.st-safety:focus { outline: none; }
+.st-safety__full { display: none; max-width: 68ch; color: var(--pv-text); }
+.st-safety__full b { font-weight: 600; color: var(--pv-edition); }
+/* The address #safety (tool pages and the docs link here) shows the whole note. */
+.st-safety:target { flex-basis: 100%; }
+.st-safety:target .st-safety__line { display: none; }
+.st-safety:target .st-safety__full { display: block; font-size: 1.0625rem; line-height: 1.6; animation: st-note 420ms var(--pv-ease-out); }
+@keyframes st-note {
+  from { opacity: 0; transform: translateY(var(--pv-rise)); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* 6 · Tool page: the first screen ==========================================
+   What it is, what it looks like, how to get it. The artwork develops out of
+   points once (field.js); a still halo of its colours stays around the plate. */
+
+.st-top { position: relative; isolation: isolate; }
+.st-halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.st-halo.is-over { z-index: 2; }
+.st-top__in {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.9fr);
+  gap: clamp(32px, 4.2vw, 60px);
+  padding-block: 18px 26px;
+}
+.st-top__words { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.st-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  font-size: 0.9375rem;
+  color: var(--pv-text-2);
+  transition: color var(--pv-dur-hover) ease;
+}
+.st-back .pv-icon { width: 15px; height: 15px; transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .st-back:hover { color: var(--pv-text); }
+  .st-back:hover .pv-icon { transform: translateX(-3px); }
+}
+.st-top__name { margin-top: 16px; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); }
+.st-top__name[data-len="long"] { font-size: clamp(1.875rem, 1.4rem + 1.3vw, 2.5rem); letter-spacing: -0.022em; }
+.st-top__name[data-len="xlong"] { font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem); letter-spacing: -0.016em; line-height: 1.14; }
+.st-top__desc {
+  margin-top: 16px;
+  max-width: 32em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.48;
+  color: var(--pv-text);
+  text-wrap: pretty;
+}
+.st-get { display: grid; gap: 13px; margin-top: auto; padding-top: 24px; max-width: 32em; }
+.st-get__btn { justify-self: start; min-width: 248px; justify-content: flex-start; gap: 13px; }
+.st-get__btn svg { width: 18px; height: 18px; }
+/* The file's name and size, as written: ".pvtool · 33.3 kB", not capitals. */
+.st-get__btn .pv-btn__stack { text-align: start; }
+.st-get__btn .pv-btn__sub { text-transform: none; letter-spacing: 0.02em; }
+.st-get__how { font-size: 0.9688rem; line-height: 1.5; color: var(--pv-text); text-wrap: pretty; }
+.st-get__how b { font-weight: 600; }
+.st-get__note { font-size: 0.875rem; line-height: 1.5; color: var(--pv-text-2); text-wrap: pretty; }
+.st-risks {
+  margin: 0;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--pv-danger) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pv-danger) 9%, transparent);
+  list-style: none;
+  font-size: 0.9063rem;
+  line-height: 1.45;
+  color: var(--pv-text);
+}
+.st-top__art { position: relative; min-width: 0; align-self: start; }
+.st-artplate {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 12 / 7;
+  border-radius: 14px;
+  background: #07080F;
+  box-shadow: 0 0 0 1px var(--pv-line-soft);
+}
+.st-artplate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The real picture stays back until the points have drawn it, on the plate's own faint
+   grid. If the script never comes it shows by itself; with reduced motion it is there. */
+.st-js .st-artplate:not(.is-shown) {
+  background:
+    radial-gradient(circle at center, rgba(239, 230, 210, 0.1) 1px, transparent 1.5px) 0 0 / 14px 12px,
+    linear-gradient(#07080F, #07080F);
+}
+.st-js .st-artplate img { opacity: 0; animation: st-appear 0s linear 2.6s forwards; }
+.st-js .st-artplate.is-shown img { opacity: 1; animation: none; transition: opacity 240ms ease; }
+@keyframes st-appear { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-js .st-artplate img { opacity: 1; animation: none; }
+}
+
+
+/* 7 · Tool page: views, details, test summary ============================== */
+
+/* One bar for the ways around the page: it sticks under the top bar, and once
+   the first screen has gone it also says the name and offers Download. */
+.st-views { position: relative; }
+.st-bar {
+  position: sticky;
+  top: var(--pv-topbar-block);
+  z-index: var(--pv-z-sticky);
+  background: var(--pv-bg);
+}
+.st-bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+.st-bar__in { position: relative; display: flex; align-items: center; gap: 10px; height: 58px; }
+.st-bar__name {
+  position: absolute;
+  left: var(--pv-gutter);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+  font-size: 0.9688rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--pv-text);
+  opacity: 0;
+  transform: translateY(-50%) translateX(-6px);
+  transition: opacity 180ms ease, transform 320ms var(--pv-ease-out);
+  pointer-events: none;
+}
+.st-bar__name span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-bar__thumb {
+  flex: none;
+  width: 46px;
+  height: 27px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #07080F;
+  box-shadow: 0 0 0 1px var(--pv-line);
+}
+.st-tabs {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  gap: 2px;
+  margin-inline-start: -14px;
+  transition: transform 320ms var(--pv-ease-out);
+}
+.st-bar.is-stuck .st-bar__name { opacity: 1; transform: translateY(-50%); }
+.st-bar.is-stuck .st-tabs { transform: translateX(var(--st-name-w, 0px)); }
+.st-tab {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--pv-text-2);
+  transition: color var(--pv-dur-hover) ease;
+}
+.st-tab[aria-selected="true"] { color: var(--pv-text); font-weight: 600; }
+.st-tab:focus-visible { outline-offset: -6px; }
+@media (hover: hover) and (pointer: fine) {
+  .st-tab:hover { color: var(--pv-text); }
+}
+.st-tabs__ind {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: var(--w, 0);
+  border-radius: 3px;
+  background: rgb(var(--st-art, 111 224 189));
+  transform: translateX(var(--x, 0));
+  transition: transform 320ms var(--pv-ease-out), width 320ms var(--pv-ease-out), background-color 300ms ease;
+}
+.st-testbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-inline-start: auto;
+  height: 38px;
+  padding: 0 15px 0 13px;
+  border: 1px solid var(--pv-line-2);
+  border-radius: var(--pv-radius-pill);
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--pv-text);
+  transition: border-color var(--pv-dur-hover) ease, transform 320ms var(--pv-ease-out);
+}
+.st-bar.is-gone .st-testbtn { transform: translateX(calc(-1 * var(--st-dl-w, 0px))); }
+.st-testbtn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pv-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .st-testbtn:hover { border-color: color-mix(in srgb, var(--pv-text) 45%, transparent); }
+}
+.st-testbtn[data-state="advisory"]::before { background: var(--pv-caution); }
+.st-testbtn[data-state="fail"]::before { background: var(--pv-danger); }
+.st-testbtn[data-state="none"]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--pv-text-3); }
+html:not(.st-js) .st-testbtn { display: none; }
+/* Download comes into the bar when the one in the first screen has left it. */
+.st-bar__dl {
+  position: absolute;
+  right: var(--pv-gutter);
+  min-height: 38px;
+  padding: 0 14px 0 12px;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 180ms ease, transform 320ms var(--pv-ease-out), visibility 0s linear 180ms;
+}
+.st-bar__dl svg { width: 15px; height: 15px; }
+.st-bar.is-gone .st-bar__dl { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.st-views__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 276px;
+  gap: clamp(40px, 5.4vw, 80px);
+  align-items: start;
+  padding-block: 36px 40px;
+}
+.st-panels { min-width: 0; }
+.st-panel { scroll-margin-top: calc(var(--pv-topbar-h) + 58px + 28px); }
+.st-panel + .st-panel { margin-top: 56px; }
+.st-panel__h { margin-bottom: 18px; font-size: var(--pv-text-h3); letter-spacing: -0.014em; }
+/* With JavaScript the bar names the view, and only that view is on the page.
+   Without it the three simply follow one another, under their headings. */
+.st-js .st-panel__h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.st-js .st-panel + .st-panel { margin-top: 0; }
+.st-js[data-view-live] .st-panel { animation: st-view 240ms var(--pv-ease-out); }
+@keyframes st-view {
+  from { opacity: 0; transform: translateY(calc(var(--pv-rise) * 0.3)); }
+  to { opacity: 1; transform: none; }
+}
+.st-js[data-view="readme"] .st-panel:not(#readme),
+.st-js[data-view="parameters"] .st-panel:not(#parameters),
+.st-js[data-view="outputs"] .st-panel:not(#outputs) { display: none; }
+
+/* The sentence every README opens with, lifted into a heading of its own. */
+.st-question {
+  max-width: 46rem;
+  margin-bottom: 26px;
+  font-size: clamp(1.4375rem, 1.2rem + 0.9vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--pv-text);
+  text-wrap: balance;
+}
+
+/* Details: quiet, in one tidy column beside the view. */
+.st-facts { position: sticky; top: calc(var(--pv-topbar-h) + 58px + 36px); min-width: 0; }
+.st-facts__list { margin: 0; }
+.st-facts__row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 9px;
+  border-top: 1px solid var(--pv-line-soft);
+}
+.st-facts__row:first-child { border-top: 0; padding-top: 0; }
+.st-facts dt {
+  font: 500 var(--pv-text-2xs) / 1.75 var(--pv-font-mono);
+  letter-spacing: var(--pv-track-label);
+  text-transform: uppercase;
+  color: var(--pv-text-3);
+}
+.st-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.42; color: var(--pv-text); overflow-wrap: anywhere; }
+.st-facts__num { font-family: var(--pv-font-mono); font-size: 0.875rem; }
+.st-facts__src { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--pv-line-soft); font-size: 0.9375rem; }
+.st-facts__src .pv-icon { width: 15px; height: 15px; margin-inline-start: 5px; vertical-align: -2px; }
+
+/* Parameters: one row each. What it is called and what it does; beside that its
+   default, and a numeric one's range as a dotted line with a lit point at the default.
+   A list this wide keeps the value within reach of the name. */
+.st-ptable { display: block; width: 100%; max-width: 860px; border-collapse: collapse; }
+.st-ptable :is(thead, tbody) { display: block; }
+.st-p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 236px);
+  grid-template-areas: "head val" "help val";
+  gap: 8px clamp(20px, 3vw, 44px);
+  padding-block: 18px;
+  border-bottom: 1px solid var(--st-hair);
+  text-align: start;
+}
+.st-p--names { grid-template-areas: "head val"; padding-block: 0 10px; }
+.st-p--names th {
+  font: 500 var(--pv-text-xs) / 1.2 var(--pv-font-mono);
+  letter-spacing: var(--pv-track-label);
+  text-transform: uppercase;
+  color: var(--st-quiet);
+}
+.st-p__head { grid-area: head; font: inherit; text-align: start; }
+.st-p__label {
+  display: block;
+  font: 600 1.0625rem / 1.3 var(--pv-font-sans);
+  letter-spacing: -0.012em;
+  color: var(--pv-text);
+}
+.st-p__name {
+  font: 400 0.8125rem / 1.5 var(--pv-font-mono);
+  color: var(--st-quiet);
+  overflow-wrap: anywhere;
+}
+.st-p__sweep {
+  display: inline-block;
+  margin-inline-start: 8px;
+  font-size: 0.8125rem;
+  color: var(--pv-accent);
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.st-p__val { grid-area: val; display: grid; align-content: start; justify-items: end; gap: 3px; text-align: end; }
+.st-p__default {
+  font: 500 1rem / 1.3 var(--pv-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--pv-text);
+}
+.st-p__kind { font-size: 0.8125rem; color: var(--st-quiet); }
+.st-p__dl { display: none; font-size: 0.875rem; font-weight: 400; color: var(--st-quiet); }
+.st-p__help { grid-area: help; font-size: 0.9688rem; line-height: 1.52; color: var(--st-read); }
+.st-p__text { display: block; max-width: 70ch; white-space: pre-line; text-wrap: pretty; }
+.st-p__opts { margin-top: 5px; font-size: 0.9063rem; line-height: 1.45; color: var(--pv-text-2); }
+.st-range {
+  display: grid;
+  grid-template-columns: auto minmax(44px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 210px);
+  margin-top: 2px;
+  font: 400 0.75rem / 1.2 var(--pv-font-mono);
+  color: var(--st-quiet);
+  white-space: nowrap;
+}
+.st-range__track {
+  position: relative;
+  height: 9px;
+  background: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px) 0 3px / 6px 3px repeat-x;
+}
+.st-range__pt {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * (100% - 9px));
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pv-accent);
+  box-shadow: 0 0 8px var(--pv-accent-glow);
+}
+
+/* Outputs: what the tool gives back, one line each, each with its drawing. */
+.st-outs { max-width: 860px; margin: 0; padding: 0; list-style: none; }
+.st-out {
+  display: grid;
+  grid-template-columns: auto 6.4em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--st-hair);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.st-out:first-child { padding-top: 0; }
+.st-glyph { display: block; flex: none; }
+.st-out .st-glyph { align-self: center; width: 20px; height: 20px; color: var(--pv-text-2); }
+.st-out__name { font: 500 0.9063rem / 1.4 var(--pv-font-mono); color: var(--pv-text); overflow-wrap: anywhere; }
+.st-out__what { color: var(--st-read); }
+.st-out__opt { margin-inline-start: 10px; font-size: 0.875em; color: var(--st-quiet); }
+
+/* A README section that repeats what stands above it, folded, as wide as the list. */
+.st-fold { max-width: 860px; margin-top: 26px; border-top: 1px solid var(--pv-line); }
+.st-fold__sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  font-size: 0.9688rem;
+  font-weight: 500;
+  color: var(--pv-text);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+.st-fold__sum::-webkit-details-marker { display: none; }
+.st-fold__chev { flex: none; width: 18px; height: 18px; color: var(--pv-text-2); transition: transform 260ms var(--pv-ease-out); }
+.st-fold[open] .st-fold__chev { transform: rotate(180deg); }
+.st-fold__body { padding-block: 4px 12px; font-size: 1.0625rem; }
+
+/* The references, one block at the end of the reading view. */
+.st-refs { position: relative; margin-top: 36px; padding-top: 18px; max-width: 44rem; }
+.st-refs::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
+.st-refs__h {
+  margin-bottom: 8px;
+  font: 500 var(--pv-text-2xs) / 1.3 var(--pv-font-mono);
+  letter-spacing: var(--pv-track-label);
+  text-transform: uppercase;
+  color: var(--pv-text-3);
+}
+.st-refs .st-md { font-size: 1rem; line-height: 1.6; }
+
+/* Tool test summary: a drawer, only on request. Without JavaScript it is a plain
+   section at the end of the page. */
+.st-tests {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(calc(620px * var(--k)), 100vw);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--pv-line);
+  background: var(--pv-bg-2);
+  color: var(--pv-text);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 180ms ease, transform 320ms var(--pv-ease-drawer), display 320ms allow-discrete, overlay 320ms allow-discrete;
+}
+.st-tests[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+@starting-style {
+  .st-tests[open] { opacity: 0; transform: translateX(28px); }
+}
+.st-tests::backdrop {
+  background: rgba(6, 7, 13, 0);
+  transition: background-color 240ms ease, display 320ms allow-discrete, overlay 320ms allow-discrete;
+}
+.st-tests[open]::backdrop { background: rgba(6, 7, 13, 0.66); }
+@starting-style {
+  .st-tests[open]::backdrop { background: rgba(6, 7, 13, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-tests, .st-tests::backdrop { transition: none; }
+}
+.st-tests__head {
+  zoom: var(--k);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px 12px 28px;
+}
+.st-tests__title { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.st-tests__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--pv-text-2);
+  transition: background-color var(--pv-dur-hover) ease, color var(--pv-dur-hover) ease;
+}
+.st-tests__close svg { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .st-tests__close:hover { background: var(--pv-tint); color: var(--pv-text); }
+}
+.st-tests__body { zoom: var(--k); flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 28px 28px; scrollbar-width: thin; scrollbar-color: var(--pv-line-2) transparent; }
+.st-tests__lead { margin-top: 16px; font-size: 0.9688rem; line-height: 1.5; color: var(--pv-text); text-wrap: pretty; }
+/* Nine points on a dotted line: the whole result at a glance. */
+.st-strip {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st-strip::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  margin-top: -1.5px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
+.st-strip__dot {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pv-line-2);
+  background: var(--pv-bg-2);
+}
+.st-strip__dot[data-state="pass"] { background: var(--pv-accent); border-color: var(--pv-accent); }
+.st-strip__dot[data-state="pass"][data-adv] { background: var(--pv-bg-2); }
+.st-strip__dot[data-state="advisory"] { border-color: var(--pv-caution); }
+.st-strip__dot[data-state="fail"] { background: var(--pv-danger); border-color: var(--pv-danger); }
+/* What each gate saw, in the order they ran. */
+.st-gates { margin: 18px 0 0; padding: 0; list-style: none; }
+.st-gate { position: relative; padding: 0 0 15px 24px; }
+.st-gate::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pv-line-2);
+}
+.st-gate:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 21px;
+  bottom: 1px;
+  width: 2px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 2px 6px;
+  background-repeat: repeat-y;
+}
+.st-gate[data-state="pass"]::before { background: var(--pv-accent); border-color: var(--pv-accent); }
+.st-gate[data-state="pass"][data-adv]::before { background: none; border-color: var(--pv-accent); }
+.st-gate[data-state="advisory"]::before { border-color: var(--pv-caution); }
+.st-gate[data-state="fail"]::before { background: var(--pv-danger); border-color: var(--pv-danger); }
+.st-gate__head { display: flex; align-items: baseline; gap: 8px; }
+.st-gate__name { font: 500 0.9063rem / 1.5 var(--pv-font-mono); color: var(--pv-text); }
+.st-gate__adv, .st-gate__word { font: 500 var(--pv-text-2xs) / 1 var(--pv-font-mono); letter-spacing: var(--pv-track-label); text-transform: uppercase; color: var(--pv-text-3); }
+.st-gate__word { margin-inline-start: auto; color: var(--pv-text-2); }
+.st-gate[data-state="fail"] .st-gate__word { color: var(--pv-danger); }
+.st-gate[data-state="advisory"] .st-gate__word { color: var(--pv-caution); }
+.st-gate__msg { margin-top: 2px; font-size: 0.9063rem; line-height: 1.5; color: var(--pv-text); overflow-wrap: anywhere; text-wrap: pretty; }
+.st-tests__note { position: relative; margin-top: 6px; padding-top: 16px; font-size: 0.9688rem; line-height: 1.5; color: var(--pv-text); text-wrap: pretty; }
+.st-tests__note::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
+.st-tests__more { margin-top: 10px; font-size: 0.9375rem; }
+html:not(.st-js) .st-tests {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(var(--pv-page-wide) + 2 * var(--pv-gutter));
+  margin-inline: auto;
+  padding-inline: var(--pv-gutter);
+  border: 0;
+  background: none;
+  opacity: 1;
+  transform: none;
+}
+html:not(.st-js) .st-tests__close { display: none; }
+
+/* The 404's headline, in the store's face and on its scale. */
+.st-404__title { font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); }
+
+/* A tool that is coming soon keeps its address: its name and one line, with the
+   footer at the foot of a tall screen (as on the 404). */
+body.st-page--soon { display: flex; flex-direction: column; }
+.st-soon { flex: 1 0 auto; padding-top: 18px; }
+.st-soon__head { max-width: 720px; padding-block: clamp(32px, 6vw, 72px) clamp(56px, 8vw, 120px); }
+.st-soon__name { margin-top: 16px; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); }
+
+/* More tools */
+.st-more { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 88px); }
+.st-more__h { margin-bottom: 18px; font-size: var(--pv-text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.016em; }
+
+
+/* 8 · Readme: prose and formulas =========================================
+   READMEs carry their formulas as MathML (_build/build_store_data.py), laid
+   out natively by the browser in a vendored math font, so fractions, roots,
+   scripts and stretching brackets are typeset, not drawn from text. */
+
+@font-face {
+  font-family: "PV Math";
+  src: url("vendor/noto-sans-math-3.000/NotoSansMath-Regular-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+.st-md {
+  --st-measure: 44rem;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  line-height: 1.66;
+  color: color-mix(in srgb, var(--pv-text) 90%, var(--pv-bg));
+}
+/* Prose keeps its measure, about 80 characters; a formula may use the column's full width. */
+.st-md > :not(.st-formula) { max-width: var(--st-measure); }
+.st-md > * + * { margin-top: 1em; }
+.st-md > :first-child { margin-top: 0; }
+.st-md :is(h3, h4) { margin-top: 1.9em; color: var(--pv-text); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.st-md h3 { font-size: var(--pv-text-h4); }
+.st-md h4 { font-size: 1.0625rem; }
+.st-md :is(h3, h4) + * { margin-top: 0.6em; }
+.st-md strong { color: var(--pv-text); font-weight: 600; }
+.st-md em { color: var(--pv-text); font-style: italic; }
+.st-md :not(pre) > code {
+  padding: 0.1em 0.38em;
+  border: 1px solid var(--pv-line-soft);
+  border-radius: 5px;
+  background: var(--pv-tint);
+  font-size: 0.86em;
+  color: var(--pv-text);
+  overflow-wrap: anywhere;
+}
+.st-md :is(ul, ol) { padding-inline-start: 1.3em; }
+.st-md li + li { margin-top: 0.45em; }
+.st-md ul > li::marker { content: "•  "; color: var(--pv-accent); }
+.st-md blockquote { padding-inline-start: 1.1em; border-inline-start: 1px solid var(--pv-line-2); color: var(--pv-text-2); }
+.st-md hr { height: 3px; margin-block: 2em; background: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px) 0 0 / 6px 3px repeat-x; }
+.st-md-pre { padding: 14px 16px; border: 1px solid var(--pv-line); border-radius: 12px; background: var(--pv-code-bg); overflow-x: auto; font-size: 0.8438rem; line-height: 1.7; color: var(--pv-code-text); }
+.st-md .pv-table-wrap { margin-block: 1.4em; }
+.st-md-imgalt { font-style: italic; color: var(--pv-text-3); }
+
+/* Maths, inline and displayed. Words inside a formula are set in the text face. */
+.st-md math {
+  font-family: "PV Math", var(--pv-font-sans), math;
+  font-size: 1em;
+  color: var(--pv-text);
+}
+.st-md math mtext { font-family: var(--pv-font-sans); }
+/* A script of a script (or a fraction in a script, or a script in an inline
+   fraction) shrinks once more, by 5/6 in Noto Sans Math, but never under 9 px. */
+.st-md :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child) :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child),
+.st-md :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child) mfrac > *,
+.st-md math:not([displaystyle="true"]) mfrac > * :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child) {
+  font-size: max(9px, 0.834em);
+}
+/* An accent (a hat, a bar) keeps the size of what it sits on. */
+.st-md math :is(mover[accent="true"], munderover[accent="true"]) > :last-child:not(:first-child),
+.st-md math :is(munder[accentunder="true"], munderover[accentunder="true"]) > :nth-child(2):not(:first-child) { font-size: inherit; }
+
+/* A display formula: its equations side by side, each split at its = so that
+   a long chain wraps onto lines that start with the relation, indented. */
+.st-formula {
+  width: fit-content;
+  min-width: min(var(--st-measure), 100%);
+  max-width: 100%;
+  margin-block: 1.3em;
+  padding: 16px 22px;
+  border: 1px solid var(--pv-line-soft);
+  border-radius: 12px;
+  background: var(--pv-code-bg);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pv-line-2) transparent;
+}
+.st-md > .st-formula + * { margin-top: 1.3em; }
+.st-md > p:has(> strong:first-child) { margin-top: 1.5em; }
+.st-formula__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75em 1.75em;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--pv-text);
+}
+.st-formula__eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 0.5em;
+  min-width: 0;
+  padding-inline-start: 1.25em;
+}
+.st-formula__eq > :first-child { margin-inline-start: -1.25em; }
+.st-formula__piece { display: block; }
+/* A fraction of words is HTML, so its lines can wrap on a phone. */
+.st-vf { display: flex; align-items: center; }
+.st-vf__frac {
+  display: inline-grid;
+  margin-inline-start: 0.28em;
+  text-align: center;
+  font-family: var(--pv-font-sans);
+  line-height: 1.3;
+}
+.st-vf__num { padding: 0 0.3em 0.2em; border-bottom: max(1px, 0.071em) solid currentColor; }
+.st-vf__den { padding: 0.2em 0.3em 0; }
+/* A formula still wider than the column scrolls: it can take focus and fades
+   at the edge it continues past (store.js sets these). */
+.st-formula.is-scroll { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.st-formula.is-scroll.is-end { -webkit-mask-image: none; mask-image: none; }
+.st-formula:focus-visible { outline: 2px solid var(--pv-focus); outline-offset: 2px; }
+
+
+/* 9 · Build & publish page ================================================ */
+
+.st-pub-hero { padding-block: clamp(18px, 2vw, 28px) clamp(28px, 3vw, 44px); }
+.st-nowrap { white-space: nowrap; }
+.st-adv { font: 500 var(--pv-text-2xs) / 1 var(--pv-font-mono); letter-spacing: var(--pv-track-label); text-transform: uppercase; color: var(--pv-text-3); }
+.st-pub-hero__title { margin-top: 16px; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); }
+.st-pub-hero__inner { max-width: 840px; }
+.st-pub-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; }
+.st-docs-link { font-size: 0.9375rem; }
+.st-pub-hero .pv-lede { margin-top: 18px; }
+
+.st-anatomy { padding-bottom: clamp(40px, 5vw, 72px); }
+.st-anatomy__cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.st-anatomy__h { font-size: var(--pv-text-h4); font-weight: 600; line-height: 1.3; }
+.st-anatomy__line { color: var(--pv-text-2); margin-top: 4px; max-width: 70ch; }
+.st-anatomy .pv-figure__stage { background: #000; }
+.st-anatomy .pv-figure__stage img { width: 100%; height: auto; }
+.st-anatomy__narrow { display: none; }
+.st-anatomy__narrow img + img { border-top: 1px solid var(--pv-line-soft); }
+
+.st-loop { padding-block: clamp(36px, 4vw, 64px); position: relative; }
+.st-loop::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--pv-gutter) auto;
+  max-width: var(--pv-page);
+  margin-inline: auto;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
+.st-loop__grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.st-loop__h { font-size: var(--pv-text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.014em; }
+.st-loop__aside p { margin-top: 12px; color: var(--pv-text-2); }
+.st-loop__aside { position: sticky; top: calc(var(--pv-topbar-block) + 32px); }
+.st-loop .pv-steps { gap: 28px; }
+.st-loop .pv-steps > li:not(:last-child)::after { bottom: -22px; }
+.st-step__gates { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 500 var(--pv-text-2xs) / 1 var(--pv-font-mono); letter-spacing: var(--pv-track-label); text-transform: uppercase; color: var(--pv-text-3); }
+.st-step__dots { display: inline-flex; gap: 4px; }
+.st-step__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--pv-accent); }
+/* The fifth gate, imports, is advisory: a ring, as on a tool page's strip. */
+.st-step__dots i:nth-child(5) { background: none; box-shadow: inset 0 0 0 1.5px var(--pv-accent); }
+
+.st-agent { padding-block: clamp(20px, 3vw, 40px) clamp(36px, 4vw, 56px); }
+.st-agent__card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 32px; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--pv-line); border-radius: var(--pv-radius-lg); background: var(--pv-surface); }
+.st-agent__h { font-size: var(--pv-text-h4); font-weight: 600; line-height: 1.3; }
+.st-agent__card p { margin-top: 6px; color: var(--pv-text-2); max-width: 60ch; }
+
+.st-gates9 { padding-block: clamp(36px, 4vw, 64px); }
+.st-gates9__h { font-size: var(--pv-text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.014em; }
+.st-gates9__intro { margin-top: 10px; color: var(--pv-text-2); max-width: 64ch; }
+.st-gates9 .pv-table-wrap { margin-top: 22px; }
+.st-gates9 .pv-table td:first-child { white-space: nowrap; }
+.st-gatename { display: inline-flex; align-items: center; gap: 10px; font: 500 0.875rem / 1.4 var(--pv-font-mono); color: var(--pv-text); }
+.st-gatename::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pv-accent); flex: none; }
+.st-gatename[data-adv]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--pv-accent); }
+.st-gates9 .pv-table td { color: var(--pv-text-2); }
+.st-gates9__n { font: 500 0.75rem / 1 var(--pv-font-mono); color: var(--pv-text-3); font-variant-numeric: tabular-nums; }
+
+.st-loop__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 16px;
+  font: 400 0.8125rem / 1.5 var(--pv-font-mono);
+  color: var(--pv-text-2);
+}
+.st-loop__path code { color: var(--pv-edition); font-size: 1em; }
+.st-loop__path span { color: var(--pv-text-3); }
+.st-step__code { font: 600 0.92em / 1 var(--pv-font-mono); letter-spacing: -0.01em; color: var(--pv-text); }
+.st-steps .pv-code-inline { color: var(--pv-edition); }
+
+.st-pub-safety { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 112px); }
+.st-safety--short {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 28px;
+}
+.st-safety--short { padding: clamp(18px, 2.2vw, 26px); border: 1px solid var(--pv-line); border-radius: var(--pv-radius-lg); scroll-margin-top: var(--pv-scroll-offset); }
+.st-safety--short .st-safety__title { font-size: var(--pv-text-h4); font-weight: 600; letter-spacing: -0.012em; }
+.st-safety--short .st-safety__text { max-width: 64ch; color: var(--pv-text); }
+@media (max-width: 759.98px) {
+  .st-safety--short { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+.st-safety__link { font-size: 0.9375rem; }
+
+
+/* 10 · Responsive ========================================================== */
+
+/* The hero stays, and is a third of the screen, wherever there is room for both. */
+@media (min-width: 760px) and (min-height: 600px) {
+  .st-hero {
+    position: sticky;
+    top: var(--pv-topbar-block);
+    z-index: var(--pv-z-sticky);
+    height: var(--st-hero-h);
+    /* Its ink reaches up behind the top bar: tools gone under it do not show in the bar's glass. */
+    box-shadow: 0 calc(-1 * var(--pv-topbar-block)) 0 var(--pv-bg);
+  }
+  .st-hero__in { height: calc(var(--st-hero-h) / var(--k)); }
+  /* Tabbing to a plate, or a link to the safety note, brings it clear of the hero. */
+  .st-results { --st-clear: calc((var(--pv-topbar-block) + var(--st-hero-h)) / var(--k) + 16px); }
+  .st-card { scroll-margin-block: var(--st-clear) 24px; }
+  .st-safety { scroll-margin-top: var(--st-clear); }
+  /* The panel hangs from a hero that does not move: on a short screen it scrolls by itself. */
+  .st-filters {
+    max-height: calc((100vh - var(--pv-topbar-block) - var(--st-hero-h)) / var(--k));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Without JavaScript there is no search or filter to keep on screen. */
+  html:not(.st-js) .st-hero { position: relative; top: auto; height: auto; box-shadow: none; }
+  html:not(.st-js) .st-hero__in { height: auto; padding-block: 28px 18px; }
+}
+
+@media (max-width: 1023.98px) {
+  /* Tool page: one column; the artwork right under the name. */
+  .st-top__in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .st-top__words { display: contents; }
+  .st-back { justify-self: start; }
+  .st-top__name { order: 1; margin-top: 8px; }
+  .st-top__art { order: 2; margin-top: 18px; align-self: auto; }
+  .st-top__desc { order: 3; }
+  .st-get { order: 4; margin-top: 0; padding-top: 18px; }
+  .st-bar__name { display: none; }
+  .st-bar.is-stuck .st-tabs { transform: none; }
+  .st-views__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block-start: 28px; }
+  .st-facts { position: static; }
+  .st-facts__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); column-gap: 32px; }
+  .st-facts__row:nth-child(2) { border-top: 1px solid var(--pv-line-soft); padding-top: 9px; }
+}
+
+@media (max-width: 1099.98px) {
+  .st-grid, .st-results__in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* More tools stays one full row. */
+  .st-more .st-cell:nth-child(4) { display: none; }
+}
+
+@media (max-width: 899.98px) {
+  /* The search gives way before the band's controls wrap. */
+  .st-search { flex: 1 1 200px; width: auto; }
+}
+
+@media (max-width: 819.98px) {
+  .st-grid, .st-results__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-more .st-cell:nth-child(4) { display: block; }
+}
+
+@media (max-width: 759.98px) {
+  /* Phones: the hero scrolls with the page, and the filters are a sheet. */
+  .st-hero__in { padding-top: 20px; }
+  .st-hero__title { font-size: clamp(2.5rem, 12vw, 3.25rem); white-space: nowrap; }
+  .st-controls { min-height: 0; padding-block: 16px 14px; }
+  .st-filterbtn { padding-inline: 13px 15px; }
+  .st-filters {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 300;
+    width: auto;
+    max-height: 84vh;
+    max-height: 84dvh;
+    overflow-y: auto;
+    padding: 6px 16px 20px;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: var(--pv-shadow-3);
+    overscroll-behavior: contain;
+    animation-name: st-sheet;
+    animation-duration: 320ms;
+    animation-timing-function: var(--pv-ease-drawer);
+  }
+  @keyframes st-sheet {
+    from { transform: translateY(32px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .st-filters__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 299;
+    background: rgba(6, 7, 13, 0.66);
+    touch-action: none;
+  }
+  .st-filters__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .st-filters__title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.012em; }
+  .st-filters__close {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -10px;
+    border: 0;
+    background: none;
+    color: var(--pv-text-2);
+  }
+  .st-filters__close svg { width: 20px; height: 20px; }
+  .st-filters__body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .st-filters__opts, .st-filters__group--tags .st-filters__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  .st-opt { min-height: 42px; }
+
+  /* Parameters as a stack of entries. Roles on the markup keep it a table. */
+  .st-ptable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .st-p { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "val" "help"; gap: 6px; }
+  .st-p__val { justify-items: start; text-align: start; }
+  .st-p__dl { display: inline; }
+  .st-out { grid-template-columns: auto minmax(0, 1fr); }
+  .st-out__what { grid-column: 2; }
+  /* The bar holds the three views, and Download as a mark once the first one has
+     gone. The test summary stands with Download (store.js moves it there). */
+  .st-bar__in { gap: 4px; height: 52px; }
+  .st-tab { padding-inline: 12px; font-size: 0.9688rem; }
+  .st-tabs { margin-inline-start: -12px; }
+  .st-get .st-testbtn { justify-self: stretch; justify-content: center; height: 44px; margin-inline-start: 0; }
+  /* Its place is kept from the first paint, so that nothing moves when it arrives. */
+  .st-js .st-bar .st-testbtn { position: absolute; visibility: hidden; }
+  .st-js .st-get::after { content: ""; height: 44px; }
+  .st-js .st-get:has(.st-testbtn)::after { content: none; }
+  .st-bar__dl { width: 38px; padding: 0; justify-content: center; }
+  .st-bar__dl span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Tools are installed from inside PointillViz, not from a phone: the link is enough here. */
+  .st-get__steps { display: none; }
+  /* The publish page. */
+  .st-gates9 .pv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .st-gates9 .pv-table :is(tbody, tr, td) { display: block; }
+  .st-gates9 .pv-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--pv-line-soft); }
+  .st-gates9 .pv-table tr:last-child { border-bottom: 0; }
+  .st-gates9 .pv-table td { padding: 0; border: 0; }
+  .st-gates9 .pv-table td:last-child { grid-column: 2; margin-top: 4px; }
+  .st-gates9 .pv-table td.st-gates9__n { min-width: 1.2em; text-align: start; font: 500 0.875rem / 1.4 var(--pv-font-mono); color: var(--pv-text-3); }
+  .st-agent__card { grid-template-columns: minmax(0, 1fr); }
+  .st-anatomy__wide { display: none; }
+  .st-anatomy__narrow { display: block; }
+}
+
+@media (max-width: 1099.98px) {
+  .st-loop__grid { grid-template-columns: minmax(0, 1fr); }
+  .st-loop__aside { position: static; }
+}
+
+@media (max-width: 559.98px) {
+  .st-grid, .st-results__in { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .st-more .st-cell:nth-child(4) { display: none; }
+  .st-card__name { font-size: 1.0625rem; }
+  .st-get__btn { justify-self: stretch; }
+  .st-formula { padding: 12px 14px; }
+  .st-formula__row { font-size: 0.96875rem; column-gap: 1.25em; }
+}
+
+@media (max-width: 379.98px) {
+  .st-tab { padding-inline: 9px; font-size: 0.9063rem; }
+  .st-tabs { margin-inline-start: -9px; }
+}
+
+/* Reduced motion: the travel tokens are already zero; cancel the rest. */
+@media (prefers-reduced-motion: reduce) {
+  .st-card__art img, .st-howto .pv-icon, .st-back .pv-icon, .st-end__publish .pv-icon, .st-tabs, .st-tabs__ind, .st-fold__chev { transition: none; }
+  .st-filters, .st-safety:target .st-safety__full, .st-js[data-view-live] .st-panel { animation: none; }
+  .st-bar__name, .st-bar__dl { transition-duration: 0s; }
+  .st-hero .st-hero__words, .st-hero .st-now { transition: none !important; }
+}

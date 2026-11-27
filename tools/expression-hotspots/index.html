@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){try{var w=d.clientWidth||innerWidth;d.style.setProperty('--k',Math.min(Math.max(Math.min(w/1440,innerHeight/900),1),1.6).toFixed(4))}catch(e){}})(document.documentElement)</script>
+<meta name="theme-color" content="#06070D">
+<title>Expression Hotspots (Getis-Ord Gi*) · The Tool Store · PointillViz</title>
+<meta name="description" content="Where one gene forms clusters of high or low expression. A PointillViz community tool, version 1.0.0.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://store.pointillviz.com/tools/expression-hotspots/">
+<meta property="og:site_name" content="PointillViz">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Expression Hotspots (Getis-Ord Gi*) · The Tool Store · PointillViz">
+<meta property="og:description" content="Where one gene forms clusters of high or low expression.">
+<meta property="og:url" content="https://store.pointillviz.com/tools/expression-hotspots/">
+<meta property="og:image" content="https://store.pointillviz.com/assets/media/social/expression-hotspots.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Getis-Ord Gi* hotspot map: a red cluster of high expression and a blue cluster of low">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/pv/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../../assets/pv/pv.css">
+<link rel="stylesheet" href="../../assets/store.css">
+<script src="../../assets/pv/pv.js" defer></script>
+<script src="../../assets/field.js" defer></script>
+<script src="../../assets/store.js" defer onerror="document.documentElement.classList.remove('st-js')"></script>
+<script>document.documentElement.classList.add('st-js');(function(d,m){d.setAttribute('data-view',m?m[1]:'readme')})(document.documentElement,/^#(readme|parameters|outputs)$/.exec(location.hash))</script>
+<noscript><style>.pv-topbar__menu { display: none !important; }</style></noscript>
+</head>
+<body class="st-page st-page--tool">
+<a class="pv-skip" href="#main">Skip to content</a>
+<header class="pv-topbar">
+  <div class="pv-topbar__inner">
+    <a class="pv-topbar__brand" href="https://pointillviz.com/" translate="no">
+      <img src="../../assets/pv/logo.svg" width="169" height="20" alt="PointillViz">
+    </a>
+    <nav class="pv-topbar__nav" aria-label="Main">
+      <ul>
+        <li><a href="https://pointillviz.com/">Overview</a></li>
+        <li><a href="https://docs.pointillviz.com/">Docs</a></li>
+        <li><a href="../../" aria-current="true">Tool Store</a></li>
+        <li><a href="#" data-placeholder="paper">Paper</a></li>
+      </ul>
+    </nav>
+    <div class="pv-topbar__end">
+      <button class="pv-topbar__menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pv-drawer" data-pv-drawer-open="pv-drawer">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg>
+        <span class="pv-sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+  <noscript>
+    <nav class="pv-nojs-nav" aria-label="Main">
+      <a href="https://pointillviz.com/">Overview</a><a href="https://docs.pointillviz.com/">Docs</a><a href="../../" aria-current="true">Tool Store</a>
+    </nav>
+  </noscript>
+</header>
+<dialog class="pv-drawer" id="pv-drawer" aria-label="Menu">
+  <div class="pv-drawer__panel">
+    <div class="pv-drawer__head">
+      <img src="../../assets/pv/logo.svg" width="152" height="18" alt="PointillViz" translate="no">
+      <button class="pv-btn pv-btn--ghost pv-btn--icon" type="button" data-pv-drawer-close aria-label="Close menu" autofocus>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Main">
+      <ul class="pv-drawer__nav">
+        <li><a href="https://pointillviz.com/"><span class="pv-drawer__name">Overview</span><span class="pv-drawer__host">pointillviz.com</span></a></li>
+        <li><a href="https://docs.pointillviz.com/"><span class="pv-drawer__name">Docs</span><span class="pv-drawer__host">docs.pointillviz.com</span></a></li>
+        <li><a href="../../" aria-current="true"><span class="pv-drawer__name">Tool Store</span><span class="pv-drawer__host">store.pointillviz.com</span></a></li>
+        <li><a href="#" data-placeholder="paper"><span class="pv-drawer__name">Paper</span><span class="pv-drawer__host">bioRxiv</span></a></li>
+      </ul>
+    </nav>
+    <div class="pv-drawer__foot">
+      <p>© 2026 PointillViz</p>
+    </div>
+  </div>
+</dialog>
+<main id="main" class="st-tool">
+  <header class="st-top">
+    <div class="st-wrap st-top__in">
+      <div class="st-top__words">
+        <a class="st-back" href="../../"><svg class="pv-icon" aria-hidden="true"><use href="../../assets/pv/icons.svg#i-arrow-left"/></svg>All tools</a>
+        <h1 class="st-title st-top__name">Expression Hotspots <span class="st-keep">(Getis-Ord</span> Gi*)</h1>
+        <p class="st-top__desc">Where one gene forms clusters of high or low expression.</p>
+        <div class="st-get">
+          <a class="pv-btn pv-btn--primary pv-btn--lg st-get__btn" href="https://github.com/lamanno-epfl/pointillviz-registry/releases/download/expression-hotspots-v1.0.0/expression-hotspots-1.0.0.pvtool" download><svg aria-hidden="true"><use href="../../assets/pv/icons.svg#i-download"/></svg><span class="pv-btn__stack"><span>Download</span> <span class="pv-btn__sub">.pvtool · 32.1 kB</span></span></a>
+          <p class="st-get__how"><span class="st-get__steps">In PointillViz: <b>Tools → Store → Install</b>, or <b>Install from file</b> with the download. </span><a class="pv-link" href="https://docs.pointillviz.com/tool-store/">How to install and run a tool</a></p>
+          
+          <p class="st-get__note">This runs as you: a tool is arbitrary code, with your privileges. <a class="pv-link" href="../../#safety">Safety note</a></p>
+        </div>
+      </div>
+      <figure class="st-top__art">
+        <div class="st-artplate" title="Getis-Ord Gi* hotspot map: a red cluster of high expression and a blue cluster of low"><img src="../../assets/media/tools/expression-hotspots.webp?v=bab3802236" srcset="../../assets/media/tools/expression-hotspots.webp?v=bab3802236 720w, ../../assets/media/tools/expression-hotspots@2x.webp?v=dd4e41d014 1440w" sizes="(max-width: 1023.98px) 92vw, 58vw" width="720" height="420" alt="Getis-Ord Gi* hotspot map: a red cluster of high expression and a blue cluster of low" fetchpriority="high" decoding="async"></div>
+      </figure>
+    </div>
+  </header>
+  <div class="st-views">
+    <div class="st-bar" id="view-bar">
+      <div class="st-wrap st-bar__in">
+        <p class="st-bar__name" aria-hidden="true"><img class="st-bar__thumb" src="../../assets/media/tools/expression-hotspots.webp?v=bab3802236" width="720" height="420" alt="" loading="lazy" decoding="async"><span>Expression Hotspots (Getis-Ord Gi*)</span></p>
+        <nav class="st-tabs" aria-label="About this tool" id="view-tabs">
+          <a class="st-tab" href="#readme" data-view-link="readme">Readme</a>
+          <a class="st-tab" href="#parameters" data-view-link="parameters">Parameters</a>
+          <a class="st-tab" href="#outputs" data-view-link="outputs">Outputs</a>
+        </nav>
+        <button class="st-testbtn" id="test-summary-open" type="button" aria-haspopup="dialog" aria-controls="test-summary" data-state="pass">Tool test summary</button>
+        <a class="pv-btn pv-btn--primary st-bar__dl" href="https://github.com/lamanno-epfl/pointillviz-registry/releases/download/expression-hotspots-v1.0.0/expression-hotspots-1.0.0.pvtool" download tabindex="-1"><svg aria-hidden="true"><use href="../../assets/pv/icons.svg#i-download"/></svg><span>Download</span></a>
+      </div>
+    </div>
+    <div class="st-wrap st-views__grid">
+      <div class="st-panels">
+        <section class="st-panel" id="readme" aria-labelledby="readme-h">
+          <h2 class="st-panel__h" id="readme-h">Readme</h2>
+          <p class="st-question">Where does a selected gene form spatial clusters of high or low expression?</p>
+          <div class="st-md">
+<p>For a selected gene, the tool considers each cell together with its <math translate="no"><mi>k</mi></math> nearest neighbours and calculates a Getis-Ord <code translate="no">Gi*</code> z-score. This score measures whether gene expression in that local neighbourhood is higher or lower than expected if the observed expression values were randomly distributed across the cells.</p>
+<p>More specifically, the <code translate="no">Gi*</code> score expresses the difference between the observed and expected neighbourhood expression in units of the variation expected under random mixing:</p>
+<div class="st-formula" role="img" aria-label="Gᵢ* = (observed local expression − expected local expression) / (expected random variation) = (sum over j∈Nᵢ of xⱼ − mᵢx̄) / (S√(mᵢ(n−mᵢ)/(n−1)))"><div class="st-formula__row"><span class="st-formula__eq"><span class="st-formula__piece"><math translate="no" displaystyle="true"><msubsup><mi>G</mi><mi>i</mi><mo>*</mo></msubsup></math></span><span class="st-formula__piece st-vf"><math translate="no" displaystyle="true"><mo>=</mo></math><span class="st-vf__frac"><span class="st-vf__num">observed local expression <math translate="no"><mo>−</mo></math> expected local expression</span><span class="st-vf__den">expected random variation</span></span></span><span class="st-formula__piece"><math translate="no" displaystyle="true"><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>i</mi></msub></mrow></munder><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>m</mi><mi>i</mi></msub><mover accent="true"><mi>x</mi><mo>¯</mo></mover></mrow><mrow><mi>S</mi><msqrt><msub><mi>m</mi><mi>i</mi></msub><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mo lspace="0" rspace="0">/</mo><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac></math></span></span></div></div>
+<p>Here, <math translate="no"><msub><mi>N</mi><mi>i</mi></msub></math> contains cell <math translate="no"><mi>i</mi></math> and its <math translate="no"><mi>k</mi></math> nearest neighbours, <math translate="no"><msub><mi>m</mi><mi>i</mi></msub></math> is its size, <math translate="no"><msub><mi>x</mi><mi>j</mi></msub></math> is the selected gene’s expression in cell <math translate="no"><mi>j</mi></math>, and <math translate="no"><mover accent="true"><mi>x</mi><mo>¯</mo></mover></math> and <math translate="no"><mi>S</mi></math> are its mean and standard deviation across all <math translate="no"><mi>n</mi></math> mapped cells.</p>
+<p><strong>Map.</strong> Each cell is colored by its <code translate="no">Gi*</code> z-score. Red shows locally elevated expression, while blue shows locally reduced expression. Because <code translate="no">Gi*</code> includes the cell itself, the map describes the expression level of the whole local region rather than whether one cell differs from its neighbours.</p>
+<p><strong>Summary.</strong> <code translate="no">Gi*</code> z-scores are converted into two-sided p-values and corrected across cells using the Benjamini–Hochberg method by default. Click the <strong>info icon</strong> after the run to see how many cells were classified as significant hotspots or coldspots at the selected q-value threshold.</p>
+<p><strong>Table.</strong> Each row represents one cell type. <code translate="no">In hotspot</code> and <code translate="no">In coldspot</code> count its cells in significant regions. <code translate="no">Hotspot fraction</code> gives the proportion of that cell type found in hotspots, while <code translate="no">Mean Gi*</code> shows its average hotspot score.</p>
+          </div>
+          <div class="st-refs"><h3 class="st-refs__h">References</h3><div class="st-md"><p>Getis &amp; Ord (1992) Geographical Analysis 24(3):189-206; Ord &amp; Getis (1995) Geographical Analysis 27(4):286-306.</p></div></div>
+        </section>
+        <section class="st-panel" id="parameters" aria-labelledby="parameters-h">
+          <h2 class="st-panel__h" id="parameters-h">Parameters</h2>
+          <table class="st-ptable" role="table" aria-labelledby="parameters-h">
+<thead role="rowgroup"><tr role="row" class="st-p st-p--names"><th scope="col" role="columnheader" class="st-p__head">Parameter</th><th scope="col" role="columnheader" class="st-p__val">Default</th><th scope="col" role="columnheader" class="pv-sr-only">What it does</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" class="st-p">
+  <th scope="row" role="rowheader" class="st-p__head"><span class="st-p__label">Gene</span> <code class="st-p__name" translate="no">gene</code></th>
+  <td role="cell" class="st-p__val"><span class="st-p__default">required</span><span class="st-p__kind">a gene</span></td>
+  <td role="cell" class="st-p__help"><span class="st-p__text">Selects the gene analyzed for expression hotspots and coldspots.</span></td>
+</tr>
+<tr role="row" class="st-p">
+  <th scope="row" role="rowheader" class="st-p__head"><span class="st-p__label">Neighbours (k)</span> <code class="st-p__name" translate="no">k</code></th>
+  <td role="cell" class="st-p__val"><span class="st-p__default"><span class="st-p__dl">Default: </span>15</span><span class="st-range" aria-hidden="true"><span class="st-range__end">3</span><span class="st-range__track"><i class="st-range__pt" style="--x:0.1237"></i></span><span class="st-range__end">100</span></span><span class="pv-sr-only">Range 3 to 100. </span></td>
+  <td role="cell" class="st-p__help"><span class="st-p__text">Sets how many nearest neighbours are examined around each cell.
+Smaller values detect finer patterns; larger values detect broader patterns.</span></td>
+</tr>
+<tr role="row" class="st-p">
+  <th scope="row" role="rowheader" class="st-p__head"><span class="st-p__label">Expression values</span> <code class="st-p__name" translate="no">normalize</code></th>
+  <td role="cell" class="st-p__val"><span class="st-p__default"><span class="st-p__dl">Default: </span>log1p(CP10K)</span></td>
+  <td role="cell" class="st-p__help"><span class="st-p__text">Sets the expression scale used in the calculation.
+log1p(CP10K) is recommended for most datasets; choose raw counts only when the original counts are required.</span><p class="st-p__opts">Or: CP10K, Raw counts</p></td>
+</tr>
+<tr role="row" class="st-p">
+  <th scope="row" role="rowheader" class="st-p__head"><span class="st-p__label">Significance threshold</span> <code class="st-p__name" translate="no">alpha</code></th>
+  <td role="cell" class="st-p__val"><span class="st-p__default"><span class="st-p__dl">Default: </span>0.05</span><span class="st-range" aria-hidden="true"><span class="st-range__end">0.001</span><span class="st-range__track"><i class="st-range__pt" style="--x:0.1968"></i></span><span class="st-range__end">0.25</span></span><span class="pv-sr-only">Range 0.001 to 0.25. </span></td>
+  <td role="cell" class="st-p__help"><span class="st-p__text">Sets the largest p-value, or q-value when FDR correction is enabled, at which a cell is classified as a significant hotspot or coldspot.</span></td>
+</tr>
+<tr role="row" class="st-p">
+  <th scope="row" role="rowheader" class="st-p__head"><span class="st-p__label">Benjamini-Hochberg FDR</span> <code class="st-p__name" translate="no">fdr</code></th>
+  <td role="cell" class="st-p__val"><span class="st-p__default"><span class="st-p__dl">Default: </span>on</span><span class="st-p__kind">on or off</span></td>
+  <td role="cell" class="st-p__help"><span class="st-p__text">Corrects for testing many cells at once.
+When disabled, significance is based on uncorrected p-values and may include more false-positive hotspots or coldspots.</span></td>
+</tr>
+</tbody>
+</table>
+          
+        </section>
+        <section class="st-panel" id="outputs" aria-labelledby="outputs-h">
+          <h2 class="st-panel__h" id="outputs-h">Outputs</h2>
+          <ul class="st-outs"><li class="st-out"><svg class="st-glyph" aria-hidden="true"><use href="../../assets/outputs.svg#o-summary"/></svg><code class="st-out__name" translate="no">summary</code><span class="st-out__what">Writes a summary</span></li><li class="st-out"><svg class="st-glyph" aria-hidden="true"><use href="../../assets/outputs.svg#o-cells"/></svg><code class="st-out__name" translate="no">cells</code><span class="st-out__what">Paints the spatial view</span></li><li class="st-out"><svg class="st-glyph" aria-hidden="true"><use href="../../assets/outputs.svg#o-table"/></svg><code class="st-out__name" translate="no">table</code><span class="st-out__what">Returns a table<span class="st-out__opt">optional</span></span></li></ul>
+          
+        </section>
+      </div>
+      <aside class="st-facts" aria-labelledby="facts-h">
+        <h2 class="pv-sr-only" id="facts-h">Details</h2>
+        <dl class="st-facts__list"><div class="st-facts__row"><dt>Author</dt><dd>PointillViz reference tools</dd></div><div class="st-facts__row"><dt>Version</dt><dd><span class="st-facts__num" translate="no">1.0.0</span></dd></div><div class="st-facts__row"><dt>Published</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div><div class="st-facts__row"><dt>Licence</dt><dd>MIT</dd></div><div class="st-facts__row"><dt>Language</dt><dd>Python</dd></div><div class="st-facts__row"><dt>GPU</dt><dd>Not used</dd></div><div class="st-facts__row"><dt>Needs</dt><dd>gene expression<br>100+ cells</dd></div></dl>
+        <p class="st-facts__src"><a class="pv-link" href="https://github.com/lamanno-epfl/pointillviz-registry/tree/main/tools/expression-hotspots">Source in the public registry<svg class="pv-icon" aria-hidden="true"><use href="../../assets/pv/icons.svg#i-external"/></svg></a></p>
+      </aside>
+    </div>
+  </div>
+  <dialog class="st-tests" id="test-summary" aria-labelledby="test-summary-h">
+    <div class="st-tests__head" id="tool-check">
+      <h2 class="st-tests__title" id="test-summary-h">Tool test summary</h2>
+      <button class="st-tests__close" type="button" data-close-tests aria-label="Close the test summary"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="st-tests__body">
+      <ol class="st-strip" aria-hidden="true"><li class="st-strip__dot" data-state="pass" title="bundle: pass"></li><li class="st-strip__dot" data-state="pass" title="manifest: pass"></li><li class="st-strip__dot" data-state="pass" title="environment: pass"></li><li class="st-strip__dot" data-state="pass" title="entry: pass"></li><li class="st-strip__dot" data-state="pass" data-adv title="imports: pass"></li><li class="st-strip__dot" data-state="pass" title="fixture: pass"></li><li class="st-strip__dot" data-state="pass" title="result: pass"></li><li class="st-strip__dot" data-state="pass" title="edge: pass"></li><li class="st-strip__dot" data-state="pass" title="no_mutation: pass"></li></ol>
+<p class="st-tests__lead">9 of 9 gates passed when this version was released. They ran in this order:</p>
+<ol class="st-gates">
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">bundle</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">6 files, 32.1 kB packed and 130.8 kB unpacked, plugin.json at the root.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">manifest</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">expression-hotspots 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">environment</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">pixi.lock matches pixi.toml, which declares python, numpy, scipy for linux-64, osx-64, osx-arm64, win-64; environments: default.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">entry</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">tool.py imported in 0.00 s and defines run(ds, params).</p>
+</li>
+<li class="st-gate" data-state="pass" data-adv>
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">imports</code> <span class="st-gate__adv">advisory</span><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">1 source file, using __future__, numpy, pointillviz_tool, scipy; no network, subprocess, filesystem-write, dynamic-exec or environment use found.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">fixture</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">ran on the 600-cell fixture in 0.81 s, returning summary, cells, table and 2 log lines.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">result</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">returned the declared outputs: summary, cells, table.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">edge</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">ran at the minimum corner (alpha=0.001, fdr=False, k=3) in 0.48 s; ran at the maximum corner (alpha=0.25, k=100, normalize=&#x27;raw&#x27;) in 0.48 s.</p>
+</li>
+<li class="st-gate" data-state="pass">
+  <p class="st-gate__head"><code class="st-gate__name" translate="no">no_mutation</code><span class="st-gate__word">pass</span></p>
+  <p class="st-gate__msg">the fixture dataset&#x27;s 4 files are byte-identical after every run (plugin_cache/, where ds.knn caches, is excluded by design).</p>
+</li>
+</ol>
+<p class="st-tests__note">Passing the gates is a statement about the gates, not about whether the code is safe to run.</p>
+      <p class="st-tests__more"><a class="pv-link" href="../../publish/#gates-h">What each gate checks</a></p>
+    </div>
+  </dialog>
+  <section class="st-more" aria-labelledby="more-h">
+    <div class="st-wrap">
+      <h2 class="st-more__h" id="more-h">More tools</h2>
+      <ul class="st-grid">
+<li class="st-cell" data-id="ridge-map" data-name="Ridge Map" data-author="PointillViz reference tools" data-tags="spatial|expression|density|cell types|relief|figure" data-outputs="summary|images|files" data-published="2026-11-27" data-version="1.0.0">
+<a class="st-card" href="../../tools/ridge-map/">
+  <div class="st-card__art"><img src="../../assets/media/tools/ridge-map.webp?v=504cfe2fb6" srcset="../../assets/media/tools/ridge-map.webp?v=504cfe2fb6 720w, ../../assets/media/tools/ridge-map@2x.webp?v=cfdf200628 1440w" sizes="(max-width: 559.98px) 92vw, (max-width: 819.98px) 46vw, (max-width: 1099.98px) 31vw, 23vw" width="720" height="420" alt="" loading="lazy" decoding="async"></div>
+  <h3 class="st-card__name">Ridge Map</h3>
+  <p class="st-card__desc">How a gene, or the density of cells, rises and falls across a section, drawn as a relief of ridges.</p>
+</a>
+</li>
+<li class="st-cell" data-id="vector-field" data-name="Vector Field" data-author="PointillViz reference tools" data-tags="spatial|gradient|expression" data-outputs="summary|cells|vectors|series" data-published="2026-11-27" data-version="1.0.0">
+<a class="st-card" href="../../tools/vector-field/">
+  <div class="st-card__art"><img src="../../assets/media/tools/vector-field.webp?v=5334709e98" srcset="../../assets/media/tools/vector-field.webp?v=5334709e98 720w, ../../assets/media/tools/vector-field@2x.webp?v=401597386f 1440w" sizes="(max-width: 559.98px) 92vw, (max-width: 819.98px) 46vw, (max-width: 1099.98px) 31vw, 23vw" width="720" height="420" alt="" loading="lazy" decoding="async"></div>
+  <h3 class="st-card__name">Vector Field</h3>
+  <p class="st-card__desc">Which way a quantity increases across the tissue, as arrows over the section. Gene, cell type or any annotation column — with every arrow that could be noise removed.</p>
+</a>
+</li>
+<li class="st-cell" data-id="banksy-niches" data-name="BANKSY niches" data-author="PointillViz reference tools" data-tags="spatial|niches|domains|clustering|genes" data-outputs="summary|labels|matrix|table|files" data-published="2026-11-27" data-version="1.0.0">
+<a class="st-card" href="../../tools/banksy-niches/">
+  <div class="st-card__art"><img src="../../assets/media/tools/banksy-niches.webp?v=71e43568a0" srcset="../../assets/media/tools/banksy-niches.webp?v=71e43568a0 720w, ../../assets/media/tools/banksy-niches@2x.webp?v=b3a2346569 1440w" sizes="(max-width: 559.98px) 92vw, (max-width: 819.98px) 46vw, (max-width: 1099.98px) 31vw, 23vw" width="720" height="420" alt="" loading="lazy" decoding="async"></div>
+  <h3 class="st-card__name">BANKSY niches</h3>
+  <p class="st-card__desc">Which niches the tissue divides into, judged by what each cell and its neighbours express.</p>
+</a>
+</li>
+<li class="st-cell" data-id="beeswarm-plot" data-name="Beeswarm Plot" data-author="PointillViz reference tools" data-tags="expression|markers|groups|plot" data-outputs="images|table|summary|files" data-published="2026-11-27" data-version="1.0.0">
+<a class="st-card" href="../../tools/beeswarm-plot/">
+  <div class="st-card__art"><img src="../../assets/media/tools/beeswarm-plot.webp?v=22a6de230b" srcset="../../assets/media/tools/beeswarm-plot.webp?v=22a6de230b 720w, ../../assets/media/tools/beeswarm-plot@2x.webp?v=7c6108523f 1440w" sizes="(max-width: 559.98px) 92vw, (max-width: 819.98px) 46vw, (max-width: 1099.98px) 31vw, 23vw" width="720" height="420" alt="" loading="lazy" decoding="async"></div>
+  <h3 class="st-card__name">Beeswarm Plot</h3>
+  <p class="st-card__desc">How marker genes are expressed across cell types or niches, one swarm of cells per group.</p>
+</a>
+</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="pv-footer">
+  <div class="pv-footer__inner">
+    <a class="pv-footer__brand" href="https://pointillviz.com/" translate="no"><img src="../../assets/pv/logo-mark.svg" width="28" height="28" alt="">PointillViz</a>
+    <nav class="pv-footer__sites" aria-label="PointillViz sites">
+      <ul>
+        <li><a href="https://pointillviz.com/"><span class="pv-footer__site">Overview</span><span class="pv-footer__host">pointillviz.com</span></a></li>
+        <li><a href="https://docs.pointillviz.com/"><span class="pv-footer__site">Docs</span><span class="pv-footer__host">docs.pointillviz.com</span></a></li>
+        <li><a href="../../" aria-current="true"><span class="pv-footer__site">Tool Store</span><span class="pv-footer__host">store.pointillviz.com</span></a></li>
+      </ul>
+    </nav>
+    <p class="pv-footer__pub">Preprint: Gargoori Motlagh&nbsp;A. <em>et&nbsp;al.</em>, bioRxiv · <a href="#" data-placeholder="paper">Coming soon</a></p>
+    <p class="pv-footer__copy">© 2026 PointillViz</p>
+  </div>
+</footer>
+</body>
+</html>
