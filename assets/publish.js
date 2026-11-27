@@ -6,7 +6,8 @@
  *   - the assistant's orb, the animated one PointillViz draws while an agent
  *     works (thinking-orbs-universal, vendored in assets/vendor/);
  *   - the form it generates, built row by row the first time it comes into view;
- *   - the nine gates, lit in turn the first time they come into view.
+ *   - the nine gates, lit in turn the first time they come into view;
+ *   - the hero's list of sections, its point on the section in view.
  * With reduced motion the spotlight still follows the chosen part, the request
  * and the form are shown whole, the orb holds still and the gates are lit at
  * once. Without scripts every panel, the whole figure and the still orb show.
@@ -110,6 +111,30 @@
     form.classList.add('is-wait');
     seen(form, () => requestAnimationFrame(() => form.classList.remove('is-wait')), 0.5);
   });
+
+  /* ------------------------------------------ on this page (spy) -- */
+  const links = Array.from(doc.querySelectorAll('.pb-toc a[href^="#"]'));
+  const heads = links.map((a) => doc.querySelector(a.getAttribute('href') + ' h2')).filter(Boolean);
+  if (links.length && heads.length === links.length) {
+    let current;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const css = getComputedStyle(doc.documentElement);
+      const bar = (parseFloat(css.getPropertyValue('--pv-topbar-h')) || 64) * (parseFloat(css.getPropertyValue('--k')) || 1);
+      const line = bar + Math.min(window.innerHeight * 0.3, 220);
+      let i = -1;
+      heads.forEach((h, k) => { if (h.getBoundingClientRect().top <= line) i = k; });
+      if (window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 4) i = heads.length - 1;
+      if (i === current) return;
+      current = i;
+      links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+  }
 
   /* ------------------------------------------------- the gates run -- */
   doc.querySelectorAll('.pb-gates').forEach((gates) => {
