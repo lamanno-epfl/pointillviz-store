@@ -84,20 +84,11 @@
 </dialog>
 
 <main id="main" class="st-pub pb">
-  <div class="pb-hero">
-  <div class="pv-container st-pub-hero">
-    <div class="pb-hero__main">
-    <a class="st-back" href="../"><svg class="pv-icon" aria-hidden="true"><use href="../assets/pv/icons.svg#i-arrow-left"/></svg>All tools</a>
-    <h1 class="st-title st-pub-hero__title">Build &amp; publish a tool</h1>
-    <p class="pv-lede">Turn an analysis into a tool anyone can install from the store.</p>
-    <div class="pb-hero__actions">
-      <a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry/blob/main/CONTRIBUTING.md"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-doc"/></svg>Author guide</a>
-      <a class="pv-btn pv-btn--secondary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Public registry</a>
-    </div>
-    </div>
+  <div class="pv-container pb-layout">
     <nav class="pb-toc" aria-label="On this page">
-      <p class="pb-toc__label">On this page</p>
-      <ol>
+      <button class="pb-toc__bar" type="button" aria-expanded="false" aria-controls="pb-toc-list"><span class="pb-toc__label">On this page</span><span class="pb-toc__now" data-pb-now></span></button>
+      <p class="pb-toc__label pb-toc__head">On this page</p>
+      <ol id="pb-toc-list">
         <li><a href="#what" data-tone="mint">What a tool is</a></li>
         <li><a href="#returns" data-tone="violet">What it returns</a></li>
         <li><a href="#loop" data-tone="gold">The author's loop</a></li>
@@ -106,10 +97,18 @@
         <li><a href="#gates" data-tone="orange">The gates</a></li>
       </ol>
     </nav>
-  </div>
+  <div class="pb-body">
+  <div class="st-pub-hero">
+    <a class="st-back" href="../"><svg class="pv-icon" aria-hidden="true"><use href="../assets/pv/icons.svg#i-arrow-left"/></svg>All tools</a>
+    <h1 class="st-title st-pub-hero__title">Build &amp; publish a tool</h1>
+    <p class="pv-lede">Turn an analysis into a tool anyone can install from the store.</p>
+    <div class="pb-hero__actions">
+      <a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry/blob/main/CONTRIBUTING.md"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-doc"/></svg>Author guide</a>
+      <a class="pv-btn pv-btn--secondary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Public registry</a>
+    </div>
   </div>
 
-  <section class="pv-container pb-sec" id="what" data-tone="mint" aria-labelledby="what-h">
+  <section class="pb-sec" id="what" data-tone="mint" aria-labelledby="what-h">
     <h2 class="pb-sec__title" id="what-h">What a tool is</h2>
     <p class="pb-sec__lede">The parts of a tool, and where each one goes.</p>
     <div class="pb-parts" data-pv-tabs data-pb-spot>
@@ -133,7 +132,7 @@
     </div>
   </section>
 
-  <section class="pv-container pb-sec" id="returns" data-tone="violet" aria-labelledby="returns-h">
+  <section class="pb-sec" id="returns" data-tone="violet" aria-labelledby="returns-h">
     <h2 class="pb-sec__title" id="returns-h">What it returns</h2>
     <p class="pb-sec__lede">The outputs a tool can return. PointillViz draws each one, on the tissue or beside it.</p>
     <ul class="pb-kinds" aria-label="Kinds of output"><li>summary</li><li>cells</li><li>labels</li><li>vectors</li><li>table</li><li>series</li><li>matrix</li><li>radar</li><li>chord</li><li>images</li><li>files</li><li>views</li></ul>
@@ -143,7 +142,7 @@
     </div>
   </section>
 
-  <section class="pv-container pb-sec" id="loop" data-tone="gold" aria-labelledby="loop-h">
+  <section class="pb-sec" id="loop" data-tone="gold" aria-labelledby="loop-h">
     <h2 class="pb-sec__title" id="loop-h">The author's loop</h2>
     <div class="pb-loop" data-pv-tabs>
 <div class="pb-ring"><span class="pb-ring__track" aria-hidden="true"></span><span class="pb-ring__orbit" aria-hidden="true"></span><p class="pb-ring__mid" aria-hidden="true">Your tool<span>8 steps</span></p><div class="pb-ring__list" role="tablist" aria-label="Steps of the author&#x27;s loop">
@@ -177,7 +176,7 @@ pixi lock</code></pre></figure></div>
     </div>
   </section>
 
-  <section class="pv-container pb-sec" id="assistant" data-tone="pink" aria-labelledby="assistant-h">
+  <section class="pb-sec" id="assistant" data-tone="pink" aria-labelledby="assistant-h">
     <h2 class="pb-sec__title" id="assistant-h">Ask your AI assistant to build your tool</h2>
     <p class="pb-sec__lede">Name a published method: it follows the author guide, and checks the tool with the same gates.</p>
     <div class="pb-flow">
@@ -205,7 +204,7 @@ pixi lock</code></pre></figure></div>
     <figure class="pb-maps"><img src="../assets/media/publish/agent-maps.webp" srcset="../assets/media/publish/agent-maps.webp 1x, ../assets/media/publish/agent-maps@2x.webp 2x" width="1000" height="368" alt="Its result: twelve gene modules, each mapped on two tissue sections from low to high module score, with three of its genes above each map." loading="lazy" decoding="async"></figure>
   </section>
 
-  <section class="pv-container pb-sec" id="example" data-tone="cyan" aria-labelledby="example-h">
+  <section class="pb-sec" id="example" data-tone="cyan" aria-labelledby="example-h">
     <h2 class="pb-sec__title" id="example-h">A simple example</h2>
     <details class="pb-example">
       <summary>
@@ -316,7 +315,7 @@ scipy = &quot;*&quot;</code></pre></figure></div>
     </details>
   </section>
 
-  <section class="pv-container pb-sec" id="gates" data-tone="orange" aria-labelledby="gates-h">
+  <section class="pb-sec" id="gates" data-tone="orange" aria-labelledby="gates-h">
     <h2 class="pb-sec__title" id="gates-h">The gates</h2>
     <p class="pb-sec__lede">Nine checks, on the CPU, each time a tool is validated, published or installed.</p>
     <div class="pb-gates" data-pv-tabs>
@@ -343,7 +342,7 @@ scipy = &quot;*&quot;</code></pre></figure></div>
     </div>
   </section>
 
-  <div class="pv-container">
+  <div class="pb-tail">
     <section class="pb-end" aria-labelledby="end-h">
       <div>
         <h2 class="pb-end__title" id="end-h">Publish yours</h2>
@@ -355,6 +354,8 @@ scipy = &quot;*&quot;</code></pre></figure></div>
       </div>
     </section>
     <aside class="pv-callout pv-callout--caution pb-safety"><p>A tool runs with your permissions: read its code before you install it. <a class="pv-link" href="../#safety">Safety note</a></p></aside>
+  </div>
+  </div>
   </div>
 </main>
 

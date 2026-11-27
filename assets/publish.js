@@ -7,7 +7,8 @@
  *     works (thinking-orbs-universal, vendored in assets/vendor/);
  *   - the form it generates, built row by row the first time it comes into view;
  *   - the nine gates, lit in turn the first time they come into view;
- *   - the hero's list of sections, its point on the section in view.
+ *   - "On this page", its point on the section in view; on narrow screens a bar
+ *     that names that section and opens the list.
  * With reduced motion the spotlight still follows the chosen part, the request
  * and the form are shown whole, the orb holds still and the gates are lit at
  * once. Without scripts every panel, the whole figure and the still orb show.
@@ -113,7 +114,18 @@
   });
 
   /* ------------------------------------------ on this page (spy) -- */
+  const toc = doc.querySelector('.pb-toc');
+  const now = doc.querySelector('[data-pb-now]');
   const links = Array.from(doc.querySelectorAll('.pb-toc a[href^="#"]'));
+  // On narrow screens the bar opens the list; a choice, Escape or a click elsewhere closes it.
+  const barBtn = toc && toc.querySelector('.pb-toc__bar');
+  if (barBtn) {
+    const open = (on) => { toc.classList.toggle('is-open', on); barBtn.setAttribute('aria-expanded', String(on)); };
+    barBtn.addEventListener('click', () => open(!toc.classList.contains('is-open')));
+    links.forEach((a) => a.addEventListener('click', () => open(false)));
+    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('is-open')) { open(false); barBtn.focus(); } });
+    doc.addEventListener('click', (e) => { if (!toc.contains(e.target)) open(false); });
+  }
   const heads = links.map((a) => doc.querySelector(a.getAttribute('href') + ' h2')).filter(Boolean);
   if (links.length && heads.length === links.length) {
     let current;
@@ -122,13 +134,15 @@
       ticking = false;
       const css = getComputedStyle(doc.documentElement);
       const bar = (parseFloat(css.getPropertyValue('--pv-topbar-h')) || 64) * (parseFloat(css.getPropertyValue('--k')) || 1);
-      const line = bar + Math.min(window.innerHeight * 0.3, 220);
+      const sub = toc && getComputedStyle(toc.querySelector('.pb-toc__bar')).display !== 'none' ? toc.offsetHeight : 0;
+      const line = bar + sub + Math.min(window.innerHeight * 0.3, 220);
       let i = -1;
       heads.forEach((h, k) => { if (h.getBoundingClientRect().top <= line) i = k; });
       if (window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 4) i = heads.length - 1;
       if (i === current) return;
       current = i;
       links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      if (now) now.textContent = i >= 0 ? links[i].textContent : '';
     };
     const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', ask, { passive: true });
