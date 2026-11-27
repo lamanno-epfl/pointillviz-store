@@ -6,13 +6,13 @@
 <script>(function(d){try{var w=d.clientWidth||innerWidth;d.style.setProperty('--k',Math.min(Math.max(Math.min(w/1440,innerHeight/900),1),1.6).toFixed(4))}catch(e){}})(document.documentElement)</script>
 <meta name="theme-color" content="#06070D">
 <title>Build &amp; publish a tool · The Tool Store · PointillViz</title>
-<meta name="description" content="How a PointillViz tool is made: write it in Python or R, lock its pixi environment, pass the gates and open a pull request to the public registry.">
+<meta name="description" content="Write a PointillViz tool in Python or R, check it with the gates and publish it by pull request to the public registry.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://store.pointillviz.com/publish/">
 <meta property="og:site_name" content="PointillViz">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Build &amp; publish a tool · The Tool Store · PointillViz">
-<meta property="og:description" content="A Python or R tool, published by pull request to the public registry and checked by the gates before the store lists it.">
+<meta property="og:description" content="A folder becomes a tool anyone can install: write it, check it with the gates, open a pull request.">
 <meta property="og:url" content="https://store.pointillviz.com/publish/">
 <meta property="og:image" content="https://store.pointillviz.com/assets/media/social/store.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="../assets/store.css">
 <script src="../assets/pv/pv.js" defer></script>
 <script src="../assets/store.js" defer onerror="document.documentElement.classList.remove('st-js')"></script>
+<script src="../assets/publish.js" defer></script>
+<noscript><style>.pb-panel[hidden], .pb-loop__panel[hidden] { display: block !important; }</style></noscript>
 <script>document.documentElement.classList.add('st-js')</script>
 <noscript><style>.pv-topbar__menu { display: none !important; }</style></noscript>
 </head>
@@ -37,6 +39,7 @@
     <a class="pv-topbar__brand" href="https://pointillviz.com/" translate="no">
       <img src="../assets/pv/logo.svg" width="169" height="20" alt="PointillViz">
     </a>
+    <a class="st-toplink" href="./" aria-current="page">Build &amp; publish<span class="st-toplink__more">&nbsp;a tool</span></a>
     <nav class="pv-topbar__nav" aria-label="Main">
       <ul>
         <li><a href="https://pointillviz.com/">Overview</a></li>
@@ -80,125 +83,235 @@
   </div>
 </dialog>
 
-<main id="main" class="st-pub">
+<main id="main" class="st-pub pb">
   <div class="pv-container st-pub-hero">
     <a class="st-back" href="../"><svg class="pv-icon" aria-hidden="true"><use href="../assets/pv/icons.svg#i-arrow-left"/></svg>All tools</a>
-    <div class="st-pub-hero__inner">
-      <h1 class="st-title st-pub-hero__title">Build &amp; publish a tool</h1>
-      <p class="pv-lede">A tool is a folder: a manifest, a Python or R file and the pixi environment it runs in. Write it with the SDK, check it with the gates and publish it by pull request to the public registry.</p>
-      <div class="st-pub-hero__meta">
-        <a class="pv-btn pv-btn--secondary" href="https://github.com/lamanno-epfl/pointillviz-registry/blob/main/CONTRIBUTING.md"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-doc"/></svg>Read the author guide</a>
-        <a class="pv-link st-docs-link" href="https://docs.pointillviz.com/tool-store/">How tools work · Docs</a>
-      </div>
+    <h1 class="st-title st-pub-hero__title">Build &amp; publish a tool</h1>
+    <p class="pv-lede">Turn an analysis into a tool anyone can install from the store.</p>
+    <div class="pb-hero__actions">
+      <a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry/blob/main/CONTRIBUTING.md"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-doc"/></svg>Author guide</a>
+      <a class="pv-btn pv-btn--secondary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Public registry</a>
     </div>
+    <ul class="pb-jump" aria-label="On this page">
+      <li><a href="#what" data-tone="mint">What a tool is</a></li>
+      <li><a href="#returns" data-tone="violet">What it returns</a></li>
+      <li><a href="#loop" data-tone="gold">The author's loop</a></li>
+      <li><a href="#example" data-tone="cyan">An example</a></li>
+      <li><a href="#assistant" data-tone="pink">With the AI assistant</a></li>
+      <li><a href="#gates" data-tone="orange">The gates</a></li>
+    </ul>
   </div>
 
-  <section class="pv-container st-anatomy" aria-labelledby="what-h">
-    <figure class="pv-figure pv-figure--plain">
-      <figcaption class="st-anatomy__cap">
-        <div>
-          <h2 class="st-anatomy__h" id="what-h">What a tool is</h2>
-          <p class="st-anatomy__line"><code translate="no" class="pv-code-inline">tool.py</code> or <code translate="no" class="pv-code-inline">tool.R</code> defines <code translate="no" class="pv-code-inline st-nowrap">run(ds, params)</code>; <code translate="no" class="pv-code-inline">plugin.json</code> declares its parameters, needs and outputs; <code translate="no" class="pv-code-inline">pixi.toml</code> and <code translate="no" class="pv-code-inline">pixi.lock</code> pin its environment.</p>
-        </div>
-        <span class="pv-figure__meta">Vector Field 1.0.0 · Xenium 5K · mouse colon · 135,232 cells</span>
-      </figcaption>
-      <div class="pv-figure__stage">
-        <img class="st-anatomy__wide" src="../assets/media/fig2a.webp" srcset="../assets/media/fig2a.webp 1440w, ../assets/media/fig2a@2x.webp 2880w" sizes="(min-width: 1320px) 1240px, 94vw" width="1440" height="350" alt="Anatomy of the Vector Field tool. Left, tool.py: run(ds, params) returns cells, vectors and series. Below it, five parameters of plugin.json with their types (select, gene, float, int, bool), each joined to the control the viewer generated for it in the tool’s form. Right, the result drawn on a Xenium 5K mouse colon section: cells coloured by the local mean of Epcam, white arrows along its gradient, the series as a small line, and the whole section with the enlarged field boxed." decoding="async">
-        <div class="st-anatomy__narrow">
-          <img src="../assets/media/fig2a-form.webp" srcset="../assets/media/fig2a-form.webp 760w, ../assets/media/fig2a-form@2x.webp 1520w" sizes="94vw" width="760" height="489" alt="tool.py: run(ds, params) returns cells, vectors and series. plugin.json: five parameters with their types, each joined to the control the viewer generated for it in the tool’s form." loading="lazy" decoding="async">
-          <img src="../assets/media/fig2a-result.webp" srcset="../assets/media/fig2a-result.webp 760w, ../assets/media/fig2a-result@2x.webp 1520w" sizes="94vw" width="760" height="309" alt="The result drawn on a Xenium 5K mouse colon section: cells coloured by the local mean of Epcam, white arrows along its gradient, and the whole section with the enlarged field boxed." loading="lazy" decoding="async">
-        </div>
-      </div>
-    </figure>
-  </section>
-
-  <section class="st-loop" aria-labelledby="loop-h">
-    <div class="pv-container st-loop__grid">
-      <div class="st-loop__aside">
-        <h2 class="st-loop__h" id="loop-h">The author’s loop</h2>
-        <p class="st-loop__path"><code translate="no">new</code> <span aria-hidden="true">→</span> <code translate="no">validate</code> <span aria-hidden="true">→</span> <code translate="no">pack</code> <span aria-hidden="true">→</span> pull request</p>
-        <p>The commands are the SDK’s: <code translate="no" class="pv-code-inline st-nowrap">python -m pointillviz_tool</code>. The gates run on your computer, again in the registry and once more on install.</p>
-      </div>
-      <ol class="pv-steps st-steps">
-        <li>
-          <h3 class="pv-steps__title">Start from the scaffold</h3>
-          <p><code translate="no" class="pv-code-inline">new</code> writes a starter tool in Python, or in R with <code translate="no" class="pv-code-inline">--r</code>, that passes every gate once its environment is locked.</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Write <code translate="no" class="st-step__code">run(ds, params)</code></h3>
-          <p>Read the dataset through <code translate="no" class="pv-code-inline">ds</code>, and return the outputs the manifest declares.</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Declare the manifest</h3>
-          <p>Each typed parameter becomes a control; requirements decide which datasets offer the tool, and <code translate="no" class="pv-code-inline">gpu</code> says whether it can use a GPU.</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Lock the environment</h3>
-          <p><code translate="no" class="pv-code-inline">pixi.toml</code> lists what the tool needs, and <code translate="no" class="pv-code-inline">pixi lock</code> pins it for every platform in <code translate="no" class="pv-code-inline">pixi.lock</code>.</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Validate</h3>
-          <p><code translate="no" class="pv-code-inline">validate</code> builds the environment, runs the gates and names the one that failed.</p>
-          <p class="st-step__gates"><span class="st-step__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>The gates</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Pack</h3>
-          <p><code translate="no" class="pv-code-inline">pack</code> writes a <code translate="no" class="pv-code-inline">.pvtool</code> bundle, to try in PointillViz with Install from file.</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Publish</h3>
-          <p>Open a pull request that adds the tool’s folder to the public registry. The registry runs the gates in the tool’s own environment; once the request is merged, the tool is released and listed here.</p>
-          <p class="st-step__gates"><span class="st-step__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>The gates, again</p>
-        </li>
-        <li>
-          <h3 class="pv-steps__title">Install</h3>
-          <p>PointillViz builds the tool’s environment and runs the gates once more before it installs.</p>
-          <p class="st-step__gates"><span class="st-step__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>The gates, once more</p>
-        </li>
-      </ol>
+  <section class="pv-container pb-sec" id="what" data-tone="mint" aria-labelledby="what-h">
+    <h2 class="pb-sec__title" id="what-h">What a tool is</h2>
+    <p class="pb-sec__lede">A folder. PointillViz turns it into a form, a run and a picture.</p>
+    <div class="pb-parts" data-pv-tabs data-pb-spot>
+<div class="pb-chips" role="tablist" aria-label="Parts of a tool">
+<button class="pb-chip" type="button" role="tab" id="pb-part-0" aria-controls="pb-part-0-p" aria-selected="true" data-spot="3.4 2.0 32.9 43.6"><span>tool.py</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-1" aria-controls="pb-part-1-p" aria-selected="false" tabindex="-1" data-spot="3.4 48.2 32.9 30.0"><span>plugin.json</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-2" aria-controls="pb-part-2-p" aria-selected="false" tabindex="-1" data-spot="3.4 81.4 22.7 14.8"><span>README.md</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-3" aria-controls="pb-part-3-p" aria-selected="false" tabindex="-1" data-spot="27.0 81.4 9.3 14.8"><span>Logo</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-4" aria-controls="pb-part-4-p" aria-selected="false" tabindex="-1" data-spot="40.3 0.3 9.8 79.3"><span>Bundle</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-5" aria-controls="pb-part-5-p" aria-selected="false" tabindex="-1" data-spot="40.3 86.8 9.8 12.4"><span>Check</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-part-6" aria-controls="pb-part-6-p" aria-selected="false" tabindex="-1" data-spot="52.3 0.3 47.5 98.9"><span>Store</span></button>
+</div>
+<div class="pb-stage"><img src="../assets/media/publish/anatomy.webp" srcset="../assets/media/publish/anatomy.webp 1x, ../assets/media/publish/anatomy@2x.webp 2x" width="986" height="546" alt="A tool's parts: tool.py with run(ds, params), plugin.json with its parameters, README.md and a logo go into a .pvtool bundle, which passes the tool check and joins the tool store, shown as a grid of tool cards." decoding="async"><span class="pb-spot" aria-hidden="true"></span></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-0-p" aria-labelledby="pb-part-0" tabindex="0"><p><code>run(ds, params)</code> reads the dataset and returns what to draw. In R, <code>tool.R</code>.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-1-p" aria-labelledby="pb-part-1" tabindex="0" hidden><p>Its name, parameters and outputs. PointillViz draws the tool's form from it.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-2-p" aria-labelledby="pb-part-2" tabindex="0" hidden><p>The tool's page in the store.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-3-p" aria-labelledby="pb-part-3" tabindex="0" hidden><p><code>preview.svg</code>, the art on the tool's card.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-4-p" aria-labelledby="pb-part-4" tabindex="0" hidden><p><code>pack</code> puts the folder in one <code>.pvtool</code> file.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-5-p" aria-labelledby="pb-part-5" tabindex="0" hidden><p>Nine gates check it before it is published, and again before it installs.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-part-6-p" aria-labelledby="pb-part-6" tabindex="0" hidden><p>Once its pull request is merged it is released, and listed here for everyone.</p></div>
     </div>
   </section>
 
-  <section class="pv-container st-agent" aria-labelledby="registry-h">
-    <div class="st-agent__card">
+  <section class="pv-container pb-sec" id="returns" data-tone="violet" aria-labelledby="returns-h">
+    <h2 class="pb-sec__title" id="returns-h">What it returns</h2>
+    <p class="pb-sec__lede">Twelve kinds of output. PointillViz draws each one, on the tissue or beside it.</p>
+    <ul class="pb-kinds" aria-label="Kinds of output"><li>summary</li><li>cells</li><li>labels</li><li>vectors</li><li>table</li><li>series</li><li>matrix</li><li>radar</li><li>chord</li><li>images</li><li>files</li><li>views</li></ul>
+    <div class="pb-returns">
+      <figure><img src="../assets/media/publish/returns-niches.webp" srcset="../assets/media/publish/returns-niches.webp 1x, ../assets/media/publish/returns-niches@2x.webp 2x" width="676" height="534" alt="Two store tools on one section: Seurat niches paints seven niches on the tissue, and Categorical Chords links the niches to the cell types they hold." loading="lazy" decoding="async"></figure>
+      <figure><img src="../assets/media/publish/returns-cooc.webp" srcset="../assets/media/publish/returns-cooc.webp 1x, ../assets/media/publish/returns-cooc@2x.webp 2x" width="376" height="534" alt="Cell-Type Co-occurrence: cells in their type colours, and how often pairs of types meet against the radius." loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="pv-container pb-sec" id="loop" data-tone="gold" aria-labelledby="loop-h">
+    <h2 class="pb-sec__title" id="loop-h">The author's loop</h2>
+    <div class="pb-loop" data-pv-tabs>
+<div class="pb-ring"><span class="pb-ring__track" aria-hidden="true"></span><span class="pb-ring__orbit" aria-hidden="true"></span><p class="pb-ring__mid" aria-hidden="true">Your tool<span>8 steps</span></p><div class="pb-ring__list" role="tablist" aria-label="Steps of the author&#x27;s loop">
+<button class="pb-step" type="button" role="tab" id="pb-step-0" aria-controls="pb-step-0-p" aria-selected="true"><span class="pb-step__n">1</span>Start</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-1" aria-controls="pb-step-1-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">2</span>Write</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-2" aria-controls="pb-step-2-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">3</span>Declare</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-3" aria-controls="pb-step-3-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">4</span>Lock</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-4" aria-controls="pb-step-4-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">5</span>Validate</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-5" aria-controls="pb-step-5-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">6</span>Pack</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-6" aria-controls="pb-step-6-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">7</span>Publish</button>
+<button class="pb-step" type="button" role="tab" id="pb-step-7" aria-controls="pb-step-7-p" aria-selected="false" tabindex="-1"><span class="pb-step__n">8</span>Install</button>
+</div></div>
+<div class="pb-loop__panels">
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-0-p" aria-labelledby="pb-step-0" tabindex="0"><h3 class="pb-loop__title">Start from the scaffold</h3><p>Clone the registry and write a starter tool that already passes every gate.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">git clone https://github.com/lamanno-epfl/pointillviz-registry
+cd pointillviz-registry
+export PYTHONPATH=&quot;$PWD/sdk&quot;
+python -m pointillviz_tool new my-tool -o tools      # --r for an R tool</code></pre></figure></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-1-p" aria-labelledby="pb-step-1" tabindex="0" hidden><h3 class="pb-loop__title">Write <code>run(ds, params)</code></h3><p>Read the dataset through <code>ds</code>, and return the outputs you declare.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">tool.py</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">def run(ds, params):
+    x = ds.gene(params[&quot;gene&quot;], normalize=&quot;log1p&quot;)
+    return {&quot;summary&quot;: &quot;...&quot;, &quot;cells&quot;: {&quot;values&quot;: x, &quot;label&quot;: params[&quot;gene&quot;]}}</code></pre></figure></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-2-p" aria-labelledby="pb-step-2" tabindex="0" hidden><h3 class="pb-loop__title">Declare the parameters</h3><p>Each one becomes a control in the tool's form.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">plugin.json</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">&quot;outputs&quot;: [&quot;summary&quot;, &quot;cells&quot;],
+&quot;params&quot;: [
+  {&quot;name&quot;: &quot;gene&quot;, &quot;type&quot;: &quot;gene&quot;, &quot;label&quot;: &quot;Gene&quot;, &quot;help&quot;: &quot;The gene to paint.&quot;}
+]</code></pre></figure></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-3-p" aria-labelledby="pb-step-3" tabindex="0" hidden><h3 class="pb-loop__title">Lock the environment</h3><p>pixi pins the tool's own packages, for every platform.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">cd tools/my-tool
+pixi lock</code></pre></figure></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-4-p" aria-labelledby="pb-step-4" tabindex="0" hidden><h3 class="pb-loop__title">Validate</h3><p>The nine gates run; the report names anything to fix.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">python -m pointillviz_tool validate .</code></pre></figure><div class="pb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-5-p" aria-labelledby="pb-step-5" tabindex="0" hidden><h3 class="pb-loop__title">Pack and try it</h3><p>A <code>.pvtool</code> installs in PointillViz with <strong>Tools → Install from file</strong>.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">python -m pointillviz_tool pack .</code></pre></figure></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-6-p" aria-labelledby="pb-step-6" tabindex="0" hidden><h3 class="pb-loop__title">Publish</h3><p>Open a pull request that adds <code>tools/my-tool/</code>. CI checks it, merges it and releases it.</p><a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Open the registry</a></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-7-p" aria-labelledby="pb-step-7" tabindex="0" hidden><h3 class="pb-loop__title">Install</h3><p>It appears in the Tool Store, and PointillViz checks it again before it installs.</p><a class="pv-btn pv-btn--secondary" href="../"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-arrow-right"/></svg>Browse the tools</a></div></div>
+    </div>
+  </section>
+
+  <section class="pv-container pb-sec" id="example" data-tone="cyan" aria-labelledby="example-h">
+    <h2 class="pb-sec__title" id="example-h">An example</h2>
+    <details class="pb-example">
+      <summary>
+        <img class="pb-example__thumb" src="../assets/media/publish/example-result.webp" width="72" height="72" alt="" decoding="async" loading="lazy">
+        <span><span class="pb-example__name">Gene Ratio</span><span class="pb-example__line">Which of two genes dominates in each cell: a whole tool, gates passed.</span></span>
+        <span class="pb-example__toggle"><span class="pb-example__open-word">Show</span><span class="pb-example__close-word">Hide</span></span>
+      </summary>
+      <div class="pb-example__body">
+        <div class="pb-example__files" data-pv-tabs>
+<div class="pb-chips" role="tablist" aria-label="The example&#x27;s files">
+<button class="pb-chip" type="button" role="tab" id="pb-file-0" aria-controls="pb-file-0-p" aria-selected="true"><span>tool.py</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-file-1" aria-controls="pb-file-1-p" aria-selected="false" tabindex="-1"><span>plugin.json</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-file-2" aria-controls="pb-file-2-p" aria-selected="false" tabindex="-1"><span>README.md</span></button>
+<button class="pb-chip" type="button" role="tab" id="pb-file-3" aria-controls="pb-file-3-p" aria-selected="false" tabindex="-1"><span>pixi.toml</span></button>
+</div>
+<div class="pb-panel" role="tabpanel" id="pb-file-0-p" aria-labelledby="pb-file-0" tabindex="0"><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">tool.py</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">&quot;&quot;&quot;Gene Ratio: which of two genes dominates in each cell.&quot;&quot;&quot;
+
+import numpy as np
+
+from pointillviz_tool import PluginError
+
+
+def run(ds, params):
+    a, b = params[&quot;gene_a&quot;], params[&quot;gene_b&quot;]
+    if a == b:
+        raise PluginError(&quot;same_gene&quot;, f&quot;Gene A and gene B are both {a}: pick two different genes.&quot;)
+
+    x = ds.genes([a, b], normalize=&quot;cp10k&quot;)          # one row per cell; NaN where a gene was not measured
+    ratio = np.log2((x[:, 0] + 1) / (x[:, 1] + 1))   # &gt; 0 where gene A outweighs gene B
+
+    measured = np.isfinite(ratio)
+    share = float(np.mean(ratio[measured] &gt; 0)) if measured.any() else 0.0
+    return {
+        &quot;summary&quot;: f&quot;*{a}* outweighs *{b}* in **{share:.0%}** of cells.&quot;,
+        &quot;cells&quot;: {
+            &quot;values&quot;: ratio,
+            &quot;label&quot;: f&quot;log2 {a} / {b}&quot;,
+            &quot;colormap&quot;: &quot;icefire&quot;,
+            &quot;diverging&quot;: True,
+        },
+    }</code></pre></figure></div>
+<div class="pb-panel" role="tabpanel" id="pb-file-1-p" aria-labelledby="pb-file-1" tabindex="0" hidden><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">plugin.json</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">{
+  &quot;schema&quot;: 3,
+  &quot;id&quot;: &quot;gene-ratio&quot;,
+  &quot;name&quot;: &quot;Gene Ratio&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;Your Name&quot;,
+  &quot;description&quot;: &quot;Which of two genes dominates in each cell.&quot;,
+  &quot;icon&quot;: &quot;balance&quot;,
+  &quot;tags&quot;: [&quot;genes&quot;, &quot;example&quot;],
+  &quot;entry&quot;: &quot;tool.py&quot;,
+  &quot;outputs&quot;: [&quot;summary&quot;, &quot;cells&quot;],
+  &quot;requires&quot;: {&quot;genes&quot;: true, &quot;spatial&quot;: &quot;any&quot;, &quot;min_cells&quot;: 1},
+  &quot;params&quot;: [
+    {&quot;name&quot;: &quot;gene_a&quot;, &quot;type&quot;: &quot;gene&quot;, &quot;label&quot;: &quot;Gene A&quot;, &quot;help&quot;: &quot;Warm where it outweighs gene B.&quot;},
+    {&quot;name&quot;: &quot;gene_b&quot;, &quot;type&quot;: &quot;gene&quot;, &quot;label&quot;: &quot;Gene B&quot;, &quot;help&quot;: &quot;Cool where it outweighs gene A.&quot;}
+  ]
+}</code></pre></figure></div>
+<div class="pb-panel" role="tabpanel" id="pb-file-2-p" aria-labelledby="pb-file-2" tabindex="0" hidden><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">README.md</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no"># Gene Ratio
+
+Answers the question: **Which of two genes dominates in each cell?**
+
+**Map.** Each cell takes log₂((A + 1) / (B + 1)) of the two genes&#x27; CP10K values: warm where gene A outweighs gene B, cool where gene B does, and the middle of the scale where they balance. Cells whose section did not measure one of the genes are left unpainted.
+
+**Summary.** The share of cells where gene A outweighs gene B.</code></pre></figure></div>
+<div class="pb-panel" role="tabpanel" id="pb-file-3-p" aria-labelledby="pb-file-3" tabindex="0" hidden><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">pixi.toml</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no"># The tool&#x27;s environment. pixi builds it exactly as pixi.lock pins it; run
+# `pixi lock` after every change to this file, and ship both files.
+# PointillViz&#x27;s tool SDK is not a dependency: PointillViz provides it.
+[workspace]
+name = &quot;gene-ratio&quot;
+channels = [&quot;conda-forge&quot;]
+platforms = [&quot;linux-64&quot;, &quot;osx-arm64&quot;, &quot;osx-64&quot;, &quot;win-64&quot;]
+
+[dependencies]
+python = &quot;&gt;=3.10&quot;
+numpy = &quot;*&quot;
+scipy = &quot;*&quot;</code></pre></figure></div>
+        </div>
+        <figure class="pb-example__result">
+          <img src="../assets/media/publish/example-result.webp" srcset="../assets/media/publish/example-result.webp 1x, ../assets/media/publish/example-result@2x.webp 2x" width="560" height="615" alt="Its result on a tissue section: the epithelium warm, where Epcam outweighs Vim, and the tissue beneath it cool." loading="lazy" decoding="async">
+          <div class="pb-key" aria-hidden="true"><em>Vim</em><i></i><em>Epcam</em></div>
+          <figcaption class="pb-out"><span class="pb-out__kind">summary</span><em>Epcam</em> outweighs <em>Vim</em> in <strong>54%</strong> of cells.</figcaption>
+          <div class="pb-example__get">
+            <a class="pv-btn pv-btn--secondary" href="example/gene-ratio.zip" download><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-download"/></svg>Folder (.zip)</a>
+            <a class="pv-btn pv-btn--secondary" href="example/gene-ratio-1.0.0.pvtool" download><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-download"/></svg>Bundle (.pvtool)</a>
+          </div>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="pv-container pb-sec" id="assistant" data-tone="pink" aria-labelledby="assistant-h">
+    <h2 class="pb-sec__title" id="assistant-h">Or ask the AI assistant</h2>
+    <p class="pb-sec__lede">It wraps a published method as a tool, following the same guide.</p>
+    <div class="pb-agent">
+      <blockquote class="pb-prompt"><p><span class="pv-sr-only">Build me a PointillViz community tool called Smoothie from the published Smoothie package (smoothie-st on PyPI; Holdener &amp; De Vlaminck, Commun Biol 2026), following CONTRIBUTING.md. Import it, do not rewrite it. Controls: smoothing width, correlation cutoff, clustering power. Return the gene modules as a table and a figure mapping each module.</span><span class="pb-prompt__typed" aria-hidden="true" data-pb-type>Build me a PointillViz community tool called Smoothie from the published Smoothie package (smoothie-st on PyPI; Holdener &amp; De Vlaminck, Commun Biol 2026), following CONTRIBUTING.md. Import it, do not rewrite it. Controls: smoothing width, correlation cutoff, clustering power. Return the gene modules as a table and a figure mapping each module.</span></p></blockquote>
+      <div class="pb-agent__form"><img src="../assets/media/publish/agent-form.webp" srcset="../assets/media/publish/agent-form.webp 1x, ../assets/media/publish/agent-form@2x.webp 2x" width="525" height="184" alt="The AI agent, and the form it generated: smoothing width, correlation cutoff and clustering power, and Run." loading="lazy" decoding="async"></div>
+    </div>
+    <figure class="pb-maps"><img src="../assets/media/publish/agent-maps.webp" srcset="../assets/media/publish/agent-maps.webp 1x, ../assets/media/publish/agent-maps@2x.webp 2x" width="1000" height="368" alt="Its result: twelve gene modules, each mapped on two tissue sections from low to high module score, with three of its genes above each map." loading="lazy" decoding="async"></figure>
+  </section>
+
+  <section class="pv-container pb-sec" id="gates" data-tone="orange" aria-labelledby="gates-h">
+    <h2 class="pb-sec__title" id="gates-h">The gates</h2>
+    <p class="pb-sec__lede">Nine checks, on the CPU, each time a tool is validated, published or installed.</p>
+    <div class="pb-gates" data-pv-tabs>
+<div class="pb-gates__list" role="tablist" aria-label="The nine gates">
+<button class="pb-gate" type="button" role="tab" id="pb-gate-0" aria-controls="pb-gate-0-p" aria-selected="true"><span class="pb-gate__dot" aria-hidden="true"></span>bundle</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-1" aria-controls="pb-gate-1-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>manifest</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-2" aria-controls="pb-gate-2-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>environment</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-3" aria-controls="pb-gate-3-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>entry</button>
+<button class="pb-gate pb-gate--adv" type="button" role="tab" id="pb-gate-4" aria-controls="pb-gate-4-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>imports</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-5" aria-controls="pb-gate-5-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>fixture</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-6" aria-controls="pb-gate-6-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>result</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-7" aria-controls="pb-gate-7-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>edge</button>
+<button class="pb-gate" type="button" role="tab" id="pb-gate-8" aria-controls="pb-gate-8-p" aria-selected="false" tabindex="-1"><span class="pb-gate__dot" aria-hidden="true"></span>no_mutation</button>
+</div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-0-p" aria-labelledby="pb-gate-0" tabindex="0"><p><strong>bundle</strong> · The bundle's layout, size and file types.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-1-p" aria-labelledby="pb-gate-1" tabindex="0" hidden><p><strong>manifest</strong> · Every field of <code>plugin.json</code>, defaults included.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-2-p" aria-labelledby="pb-gate-2" tabindex="0" hidden><p><strong>environment</strong> · <code>pixi.lock</code> matches <code>pixi.toml</code>, which declares python, numpy and scipy, and for R also r-base and r-jsonlite.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-3-p" aria-labelledby="pb-gate-3" tabindex="0" hidden><p><strong>entry</strong> · <code>tool.py</code> or <code>tool.R</code> loads in the tool's environment and defines <code>run(ds, params)</code>.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-4-p" aria-labelledby="pb-gate-4" tabindex="0" hidden><p><strong>imports</strong> · Reports network, subprocess, file-write, dynamic-code and environment use, with file and line. Advisory: it never blocks.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-5-p" aria-labelledby="pb-gate-5" tabindex="0" hidden><p><strong>fixture</strong> · Runs on a synthetic dataset at its own defaults.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-6-p" aria-labelledby="pb-gate-6" tabindex="0" hidden><p><strong>result</strong> · Returns the declared outputs and no others, each with values to draw.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-7-p" aria-labelledby="pb-gate-7" tabindex="0" hidden><p><strong>edge</strong> · Runs with every parameter at its minimum, then at its maximum, without crashing.</p></div>
+<div class="pb-panel" role="tabpanel" id="pb-gate-8-p" aria-labelledby="pb-gate-8" tabindex="0" hidden><p><strong>no_mutation</strong> · Writes nothing into the dataset.</p></div>
+    </div>
+  </section>
+
+  <div class="pv-container">
+    <section class="pb-end" aria-labelledby="end-h">
       <div>
-        <h2 class="st-agent__h" id="registry-h">The public registry</h2>
-        <p>Every published tool is a folder there: its code, manifest, environment and README. Read a tool before you install it, or start yours from one.</p>
+        <h2 class="pb-end__title" id="end-h">Publish yours</h2>
+        <p>One tool per pull request. When its checks pass, it is merged for you.</p>
       </div>
-      <a class="pv-btn pv-btn--secondary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Open the registry</a>
-    </div>
-  </section>
-
-  <section class="pv-container st-gates9" aria-labelledby="gates-h">
-    <h2 class="st-gates9__h" id="gates-h">The gates</h2>
-    <p class="st-gates9__intro">What each gate checks, in the order they run. Every run uses the CPU, so a tool meant for a GPU must also run without one.</p>
-    <div class="pv-table-wrap" role="region" tabindex="0" aria-label="Table of the gates">
-      <table class="pv-table">
-        <thead>
-          <tr><th scope="col" class="num">#</th><th scope="col">Gate</th><th scope="col">What it checks</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="num st-gates9__n">1</td><td><span class="st-gatename" translate="no">bundle</span></td><td>The bundle’s layout, size and file types.</td></tr>
-          <tr><td class="num st-gates9__n">2</td><td><span class="st-gatename" translate="no">manifest</span></td><td>Every field of <code translate="no">plugin.json</code>, defaults included.</td></tr>
-          <tr><td class="num st-gates9__n">3</td><td><span class="st-gatename" translate="no">environment</span></td><td><code translate="no">pixi.lock</code> matches <code translate="no">pixi.toml</code>, which declares python, numpy and scipy, and for R also r-base and r-jsonlite.</td></tr>
-          <tr><td class="num st-gates9__n">4</td><td><span class="st-gatename" translate="no">entry</span></td><td><code translate="no">tool.py</code> or <code translate="no">tool.R</code> loads in the tool’s environment and defines <code translate="no">run(ds, params)</code>.</td></tr>
-          <tr><td class="num st-gates9__n">5</td><td><span class="st-gatename" translate="no" data-adv>imports</span> <span class="st-adv">advisory</span></td><td>Reports network, subprocess, file-write, dynamic-code and environment use, with file and line. Advisory: it never blocks.</td></tr>
-          <tr><td class="num st-gates9__n">6</td><td><span class="st-gatename" translate="no">fixture</span></td><td>Runs on a synthetic dataset at its own defaults.</td></tr>
-          <tr><td class="num st-gates9__n">7</td><td><span class="st-gatename" translate="no">result</span></td><td>Returns the declared outputs and no others, each with values to draw.</td></tr>
-          <tr><td class="num st-gates9__n">8</td><td><span class="st-gatename" translate="no">edge</span></td><td>Runs with every parameter at its minimum, then at its maximum, without crashing.</td></tr>
-          <tr><td class="num st-gates9__n">9</td><td><span class="st-gatename" translate="no">no_mutation</span></td><td>Writes nothing into the dataset.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="pv-container st-pub-safety" aria-labelledby="safety-h">
-    <div class="st-safety st-safety--short">
-      <h2 class="st-safety__title" id="safety-h">Safety</h2>
-      <p class="st-safety__text">A tool is arbitrary code; read the safety note before you install one.</p>
-      <a class="pv-link st-safety__link" href="../#safety">Read the safety note</a>
-    </div>
-  </section>
+      <div class="pb-end__actions">
+        <a class="pv-btn pv-btn--primary pv-btn--lg" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Open the registry</a>
+        <a class="pv-btn pv-btn--secondary pv-btn--lg" href="https://github.com/lamanno-epfl/pointillviz-registry/blob/main/CONTRIBUTING.md"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-doc"/></svg>Author guide</a>
+      </div>
+    </section>
+    <aside class="pv-callout pv-callout--caution pb-safety"><p>A tool runs with your permissions: read its code before you install it. <a class="pv-link" href="../#safety">Safety note</a></p></aside>
+  </div>
 </main>
 
 <footer class="pv-footer">

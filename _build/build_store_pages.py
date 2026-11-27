@@ -143,6 +143,7 @@ def topbar(root: str, current: str = "true") -> str:
     <a class="pv-topbar__brand" href="https://pointillviz.com/" translate="no">
       <img src="{root}assets/pv/logo.svg" width="169" height="20" alt="PointillViz">
     </a>
+    <a class="st-toplink" href="{root}publish/">Build &amp; publish<span class="st-toplink__more">&nbsp;a tool</span></a>
     <nav class="pv-topbar__nav" aria-label="Main">
       <ul>
         <li><a href="https://pointillviz.com/">Overview</a></li>
