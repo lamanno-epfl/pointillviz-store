@@ -45,12 +45,11 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 STORE = os.path.dirname(HERE)                   # the store site: this repository
 SITE_URL = "https://store.pointillviz.com/"
 DOCS_TOOLS_URL = "https://docs.pointillviz.com/tool-store/"
-# PRELAUNCH asks search engines not to list the store: every page carries noindex
-# (the tool pages from ROBOTS, index.html and publish/index.html by hand) and
-# robots.txt names no sitemap. Shared links and their previews work as usual. To
-# list the store: PRELAUNCH = False, rebuild, and take the tag out of those two
-# hand-written pages.
-PRELAUNCH = True
+# PRELAUNCH = True asks search engines not to list the store: the tool pages
+# carry noindex (ROBOTS) and robots.txt names no sitemap. index.html and
+# publish/index.html are written by hand, so the tag goes into them, and comes
+# out of them, by hand. Shared links and their previews work either way.
+PRELAUNCH = False
 ROBOTS = '<meta name="robots" content="noindex">\n' if PRELAUNCH else ""
 
 GATE_DONE = {"pass": "pass", "fail": "fail", "skip": "skipped", "warn": "flagged"}
