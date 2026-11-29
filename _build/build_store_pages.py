@@ -24,6 +24,11 @@ The rest of index.html, publish/index.html and 404.html are written by hand.
 The pre-rendered grid is what a reader without JavaScript (and a crawler) sees;
 assets/store.js rebuilds cards from data/tools-index.json for search, filters and
 sorting, with the same markup (cardHTML there mirrors card_html here).
+
+A tool page names who published the tool (the registry's owners.json, through
+tools.json) and carries the frame of its ratings: the line under the name, the
+rating box and the Downloads row. assets/ratings.js fills them from the store's
+service and takes the votes; without scripts they are not shown (.st-live).
 """
 from __future__ import annotations
 
@@ -57,6 +62,23 @@ GPU_FACT = {"optional": "Optional: you choose when you run it",
 HOWTO_LABEL = "How to install and run a tool"
 STORE_ART_ALT = "The Tool Store wordmark above the artwork of its community tools."
 OUTPUT_GLYPHS = frozenset({"cells", "labels", "vectors", "matrix", "series", "chord", "images", "files", "table", "summary"})
+
+
+# One star, the GitHub mark and the ORCID iD, drawn inline: ratings.js copies the
+# marks from the page wherever it names an account.
+STAR = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07'
+        'L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg>')
+GH_MARK = ('<svg class="st-mark st-mark--gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 '
+           '2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13'
+           '-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89'
+           '-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 '
+           '2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25'
+           '.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
+ORCID_MARK = ('<svg class="st-mark st-mark--orcid" viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128'
+              'c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9'
+              'V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3'
+              'h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1'
+              's-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg>')
 
 
 def esc(s) -> str:
@@ -474,14 +496,70 @@ def gates_state(t: dict) -> str:
     return "fail" if "fail" in states else "advisory" if states - {"pass"} else "pass"
 
 
+def byline_html(t: dict) -> str:
+    """Under the name: the tool's rating (ratings.js fills it), who wrote it, and the
+    GitHub account that published it. ratings.js adds the ORCID iD that account linked."""
+    author = f'<span class="st-by__author">by <b>{esc(t["author"])}</b></span>' if t["author"] else ""
+    chips = "".join(
+        f'<a class="st-chip" href="https://github.com/{esc(o["login"])}" rel="noopener" data-owner-id="{o["id"]}" '
+        f'data-owner-login="{esc(o["login"])}" title="{esc(o["login"])} on GitHub">{GH_MARK}'
+        f'<span translate="no">{esc(o["login"])}</span></a>' for o in t.get("owners") or [])
+    chips = f'\n          <span class="st-by__chips">{chips}</span>' if chips else ""
+    return f"""<div class="st-by">
+          <a class="st-by__rating st-live" href="#ratings" data-rating-line title="Rate this tool"><span class="st-stars" data-stars role="img" aria-label="No ratings yet"></span><span data-rating-text>No ratings yet</span></a>
+          {author}{chips}
+        </div>"""
+
+
+def rating_html(t: dict) -> str:
+    """The rating box: the totals, a bar per score, and the five stars to rate with.
+    It is drawn here as a tool without ratings; ratings.js fills it and takes the vote."""
+    bars = "".join(
+        f'<li data-bar="{n}"><span class="st-rate__k">{n}<span class="pv-sr-only"> star{"s" if n > 1 else ""}</span>{STAR}</span>'
+        f'<span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li>' for n in (5, 4, 3, 2, 1))
+    stars = "".join(
+        f'<button class="st-rate__star" type="button" data-score="{n}" aria-pressed="false" '
+        f'aria-label="{n} star{"s" if n > 1 else ""}">{STAR}</button>' for n in (1, 2, 3, 4, 5))
+    return f"""<section class="st-rate st-live" id="ratings" aria-labelledby="ratings-h" data-tool="{esc(t['id'])}">
+          <h2 class="pv-sr-only" id="ratings-h">Ratings</h2>
+          <p class="st-rate__top"><span class="st-rate__avg" data-avg></span><span class="st-stars" data-stars role="img" aria-label="No ratings yet"></span><span class="st-rate__n" data-count>0 ratings</span></p>
+          <ul class="st-rate__bars" aria-label="Ratings by score">{bars}</ul>
+          <div class="st-rate__mine">
+            <p class="st-rate__label" id="rate-label" data-mine-label>Rate this tool</p>
+            <div class="st-rate__pick" role="group" aria-labelledby="rate-label" data-pick>{stars}</div>
+            <p class="st-rate__note" data-note role="status"></p>
+            <div class="st-rate__out" data-out>
+              <p class="st-rate__hint" data-hint>Sign in to rate. No PointillViz account is needed.</p>
+              <p class="st-rate__btns"><button class="st-rate__btn" type="button" data-signin="github">{GH_MARK}GitHub</button><button class="st-rate__btn" type="button" data-signin="orcid">{ORCID_MARK}ORCID</button></p>
+            </div>
+            <div class="st-rate__in" data-in hidden>
+              <p class="st-rate__who" data-who></p>
+              <p class="st-rate__acts"><button class="st-rate__act" type="button" data-remove hidden>Remove my rating</button><button class="st-rate__act" type="button" data-signout>Sign out</button></p>
+            </div>
+          </div>
+          <details class="st-rate__how">
+            <summary>How ratings work</summary>
+            <p>One rating per account and tool, which you can change or remove. The store keeps the score under a keyed hash of the account, never its name or its id. The sign-in stays in this browser for 30 days, or until you sign out.</p>
+          </details>
+        </section>"""
+
+
 def facts_html(t: dict) -> str:
-    def fact(k, v):
-        return f'<div class="st-facts__row"><dt>{esc(k)}</dt><dd>{v}</dd></div>'
+    def fact(k, v, attrs=""):
+        return f'<div class="st-facts__row"{attrs}><dt>{esc(k)}</dt><dd>{v}</dd></div>'
     gpu = GPU_FACT.get(t.get("gpu"), t["gpu_label"]) if t.get("gpu") else "Not used"
+    owners = t.get("owners") or []
+    # The accounts that published it; ratings.js adds an ORCID row under this one.
+    github = [fact("GitHub", "".join(
+        f'<a class="st-facts__id" href="https://github.com/{esc(o["login"])}" rel="noopener" translate="no">{esc(o["login"])}</a>'
+        for o in owners), ' data-fact="github"')] if owners else []
     rows = [
         fact("Author", esc(t["author"] or "Not stated")),
+        *github,
         fact("Version", f'<span class="st-facts__num" translate="no">{esc(t["version"])}</span>'),
         fact("Published", f'<time datetime="{esc(t["published"])}">{esc(t["published_date"])}</time>'),
+        # As GitHub counts them, over every release of the tool (ratings.js).
+        '<div class="st-facts__row st-live" data-fact="downloads"><dt>Downloads</dt><dd class="st-facts__num">–</dd></div>',
         fact("Licence", esc(t["license"] or "Not stated")),
         fact("Language", esc(t["language_label"])),
         fact("GPU", esc(gpu)),
@@ -550,9 +628,11 @@ def tool_page(t: dict, tools: list[dict]) -> str:
               f'{icon(root, "i-external")}</a></p>') if t["source_url"] else ""
     # <Tool> · The Tool Store · PointillViz, as the store's own pages.
     title = f"{t['name']} · The Tool Store · PointillViz"
-    field_script = f'\n<script src="{root}assets/field.js" defer></script>'
+    page_scripts = (f'\n<script src="{root}assets/field.js" defer></script>'
+                    f'\n<script src="{root}assets/ratings.js" defer '
+                    f'onerror="document.documentElement.classList.add(\'st-norate\')"></script>')
     return f"""{head(root, title, desc, title, t['description'], url,
-                     f"{SITE_URL}{t['social']}", alt, field_script, EARLY_VIEW)}
+                     f"{SITE_URL}{t['social']}", alt, page_scripts, EARLY_VIEW)}
 <body class="st-page st-page--tool">
 {topbar(root)}
 <main id="main" class="st-tool">
@@ -561,6 +641,7 @@ def tool_page(t: dict, tools: list[dict]) -> str:
       <div class="st-top__words">
         <a class="st-back" href="{root}">{icon(root, "i-arrow-left")}All tools</a>
         <h1 class="st-title st-top__name"{name_len}>{keep_together(t['name'])}</h1>
+        {byline_html(t)}
         <p class="st-top__desc">{esc(t['description'])}</p>
         <div class="st-get">
           {download}
@@ -607,9 +688,12 @@ def tool_page(t: dict, tools: list[dict]) -> str:
         </section>
       </div>
       <aside class="st-facts" aria-labelledby="facts-h">
-        <h2 class="pv-sr-only" id="facts-h">Details</h2>
-        {facts_html(t)}
-        {source}
+        {rating_html(t)}
+        <div class="st-facts__stick">
+          <h2 class="pv-sr-only" id="facts-h">Details</h2>
+          {facts_html(t)}
+          {source}
+        </div>
       </aside>
     </div>
   </div>

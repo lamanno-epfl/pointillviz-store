@@ -19,6 +19,8 @@ Reads, never writes:
     <registry>/tools/<id>/README.md       the tool's page text   } when the registry checkout
     <registry>/tools/<id>/preview.svg     its card artwork       } has them; otherwise the
                                                                  } index's readme_url, preview_url
+    <registry>/owners.json                who published each tool, by GitHub account; without
+                                          a checkout, the owners.json beside the index
 
 Writes (into store/, or --out):
     data/tools.json                       one record per tool, latest version
@@ -70,6 +72,9 @@ GATE_ORDER = ["bundle", "manifest", "environment", "entry", "imports", "fixture"
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 ART_W, ART_H = 720, 420            # 12:7, the 240 x 140 preview.svg at 3x
 MAX_INDEX = 16 * 1024 * 1024
+MAX_OWNERS = 4 * 1024 * 1024
+# A GitHub login: letters, digits and hyphens, 39 characters at most.
+GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9-]{1,39}$")
 MAX_README = 256 * 1024
 MAX_SVG = 4 * 1024 * 1024
 INK = (6, 7, 13)
@@ -1116,6 +1121,36 @@ def tool_text(registry: str, tid: str, name: str, url, base: str, limit: int) ->
     return data.decode("utf-8", "replace") if data else ""
 
 
+def load_owners(registry: str, base: str) -> dict:
+    """Who published each tool: {tool id: [{"login", "id"}]}, from the registry's
+    owners.json, which its automation writes when a tool is first merged. The registry's
+    own tools have no owner. An entry that is not a GitHub login with its account number
+    is left out."""
+    path = os.path.join(registry, "owners.json") if registry else ""
+    if path and os.path.isfile(path):
+        with open(path, "rb") as fh:
+            data = fh.read(MAX_OWNERS + 1)
+        data = data if len(data) <= MAX_OWNERS else None
+    else:
+        data = read_url(urllib.parse.urljoin(base, "owners.json"), MAX_OWNERS, base.startswith("file:"))
+    try:
+        listed = json.loads(data) if data else {}
+    except ValueError:
+        listed = {}
+    owners = {}
+    for tid, accounts in (listed.items() if isinstance(listed, dict) else []):
+        kept = []
+        for a in accounts if isinstance(accounts, list) else []:
+            login, number = (a.get("login"), a.get("id")) if isinstance(a, dict) else (None, None)
+            if (isinstance(login, str) and GITHUB_LOGIN.match(login) and isinstance(number, int)
+                    and not isinstance(number, bool) and number > 0
+                    and all(k["id"] != number for k in kept)):
+                kept.append({"login": login, "id": number})
+        if kept:
+            owners[str(tid)] = kept
+    return owners
+
+
 def param_record(p: dict) -> dict:
     t = p.get("type", "")
     rec = {"name": p.get("name", ""), "label": smart(p.get("label") or p.get("name", "")), "type": t,
@@ -1176,6 +1211,7 @@ def gate_records(report: dict) -> list[dict]:
 
 def build(index_ref: str, registry: str, out_root: str) -> dict:
     index, base = load_index(index_ref)
+    owners = load_owners(registry, base)
     media = os.path.join(out_root, "assets", "media", "tools")
     social = os.path.join(out_root, "assets", "media", "social")
     tools, arts_for_gallery, backdrops, changed = [], [], [], 0
@@ -1217,6 +1253,7 @@ def build(index_ref: str, registry: str, out_root: str) -> dict:
             "name": name,
             "version": str(entry.get("version") or ""),
             "author": strip_email(entry.get("author", "")),
+            "owners": owners.get(tid, []),
             "description": smart(entry.get("description", "")),
             "readme_html": markdown_html(readme, name) if readme.strip() else "",
             "citation": smart((entry.get("citation") or "").strip()),
@@ -1308,7 +1345,7 @@ def build(index_ref: str, registry: str, out_root: str) -> dict:
 
     # The gallery needs only what a card shows and what search reads: no README,
     # parameters or gate messages.
-    card_keys = ("id", "name", "version", "author", "description", "tags", "outputs", "optional_outputs",
+    card_keys = ("id", "name", "version", "author", "owners", "description", "tags", "outputs", "optional_outputs",
                  "output_help", "published", "published_date", "language", "language_label", "gpu",
                  "gpu_label", "risks", "art", "url")
     index = dict(data, tools=[{k: t[k] for k in card_keys} for t in tools])

@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/store.css">
 <script src="assets/pv/pv.js" defer></script>
 <script src="assets/field.js" defer></script>
+<script src="assets/ratings.js" defer onerror="document.documentElement.classList.add('st-norate')"></script>
 <script src="assets/store.js" defer onerror="document.documentElement.classList.remove('st-js')"></script>
 <script>document.documentElement.classList.add('st-js')</script>
 <noscript><style>.st-controls { display: none; } .pv-topbar__menu { display: none !important; }</style></noscript>
@@ -105,6 +106,25 @@
             <svg class="st-filterbtn__mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="2.5" cy="4" r="1.25"/><circle cx="6.25" cy="4" r="1.25"/><circle cx="10" cy="4" r="1.25"/><circle cx="13.75" cy="4" r="1.25"/><circle cx="5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="11" cy="8" r="1.25"/><circle cx="8" cy="12" r="1.25"/></svg>
             <span>Filters</span>
           </button>
+          <div class="st-sort">
+            <button class="st-filterbtn st-sortbtn" id="sort-toggle" type="button" aria-expanded="false" aria-controls="sort-panel">
+              <svg class="st-filterbtn__mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="2.5" cy="4" r="1.25"/><circle cx="6.25" cy="4" r="1.25"/><circle cx="10" cy="4" r="1.25"/><circle cx="13.75" cy="4" r="1.25"/><circle cx="2.5" cy="8" r="1.25"/><circle cx="6.25" cy="8" r="1.25"/><circle cx="10" cy="8" r="1.25"/><circle cx="2.5" cy="12" r="1.25"/><circle cx="6.25" cy="12" r="1.25"/></svg>
+              <span>Sort</span><span class="st-sortbtn__now" id="sort-now">Newest</span>
+            </button>
+            <div class="st-filters st-filters--sort" id="sort-panel" role="dialog" aria-label="Sort" hidden>
+              <div class="st-filters__head">
+                <p class="st-filters__title">Sort</p>
+                <button class="st-filters__close" type="button" aria-label="Close the sort options"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+              </div>
+              <div class="st-filters__opts" id="sort" role="group" aria-label="Order of the tools">
+                <button class="st-opt" type="button" aria-pressed="true" value="newest"><span class="st-opt__label">Newest</span></button>
+                <button class="st-opt st-live" type="button" aria-pressed="false" aria-disabled="true" value="top" title="By rating, weighing how many ratings a tool has"><span class="st-opt__label">Top rated</span></button>
+                <button class="st-opt st-live" type="button" aria-pressed="false" aria-disabled="true" value="rated" title="By the number of ratings"><span class="st-opt__label">Most rated</span></button>
+                <button class="st-opt st-live" type="button" aria-pressed="false" aria-disabled="true" value="downloads" title="By downloads, from the store and from inside PointillViz"><span class="st-opt__label">Most downloaded</span></button>
+                <button class="st-opt" type="button" aria-pressed="false" value="name"><span class="st-opt__label">A–Z</span></button>
+              </div>
+            </div>
+          </div>
           <button class="st-pill" id="active-filter" type="button" hidden>
             <span class="st-pill__label" id="active-filter-label"></span>
             <svg class="st-pill__x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
@@ -148,13 +168,6 @@
 </div>
 </div>
 <!-- /store:filters -->
-              <div class="st-filters__group st-filters__group--sort" role="group" aria-labelledby="f-sort">
-                <p class="st-filters__h" id="f-sort">Sort</p>
-                <div class="st-filters__opts" id="sort">
-                  <button class="st-opt" type="button" aria-pressed="true" value="newest"><span class="st-opt__label">Newest</span></button>
-                  <button class="st-opt" type="button" aria-pressed="false" value="name"><span class="st-opt__label">A–Z</span></button>
-                </div>
-              </div>
             </div>
           </div>
         </div>

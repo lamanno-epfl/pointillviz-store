@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/pv/pv.css">
 <link rel="stylesheet" href="../assets/store.css">
 <script src="../assets/pv/pv.js" defer></script>
+<script src="../assets/ratings.js" defer onerror="document.documentElement.classList.add('st-norate')"></script>
 <script src="../assets/store.js" defer onerror="document.documentElement.classList.remove('st-js')"></script>
 <script src="../assets/publish.js" defer></script>
 <noscript><style>.pb-panel[hidden], .pb-loop__panel[hidden] { display: block !important; }</style></noscript>
@@ -95,6 +96,7 @@
         <li><a href="#assistant" data-tone="pink">Ask your AI assistant</a></li>
         <li><a href="#example" data-tone="cyan">A simple example</a></li>
         <li><a href="#gates" data-tone="orange">The gates</a></li>
+        <li><a href="#orcid" data-tone="blue">Link your ORCID</a></li>
       </ol>
     </nav>
   <div class="pb-body">
@@ -171,7 +173,7 @@ python -m pointillviz_tool new my-tool -o tools      # --r for an R tool</code><
 pixi lock</code></pre></figure></div>
 <div class="pb-loop__panel" role="tabpanel" id="pb-step-4-p" aria-labelledby="pb-step-4" tabindex="0" hidden><h3 class="pb-loop__title">Validate</h3><p>The nine gates run; the report names anything to fix.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">python -m pointillviz_tool validate .</code></pre></figure><div class="pb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="pb-loop__panel" role="tabpanel" id="pb-step-5-p" aria-labelledby="pb-step-5" tabindex="0" hidden><h3 class="pb-loop__title">Pack and try it</h3><p>A <code>.pvtool</code> installs in PointillViz with <strong>Tools → Install from file</strong>.</p><figure class="pv-code"><figcaption class="pv-code__head"><span class="pv-code__title">Terminal</span><button class="pv-code__copy" type="button" data-pv-copy><svg class="pv-i-copy" aria-hidden="true"><use href="../assets/pv/icons.svg#i-copy"/></svg><svg class="pv-i-check" aria-hidden="true"><use href="../assets/pv/icons.svg#i-check"/></svg><span class="pv-code__copy-label">Copy</span></button></figcaption><pre tabindex="0" translate="no"><code translate="no">python -m pointillviz_tool pack .</code></pre></figure></div>
-<div class="pb-loop__panel" role="tabpanel" id="pb-step-6-p" aria-labelledby="pb-step-6" tabindex="0" hidden><h3 class="pb-loop__title">Publish</h3><p>Open a pull request that adds <code>tools/my-tool/</code>. CI checks it, merges it and releases it.</p><a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Open the registry</a></div>
+<div class="pb-loop__panel" role="tabpanel" id="pb-step-6-p" aria-labelledby="pb-step-6" tabindex="0" hidden><h3 class="pb-loop__title">Publish</h3><p>Open a pull request that adds <code>tools/my-tool/</code>. CI checks it, merges it and releases it.</p><a class="pv-btn pv-btn--primary" href="https://github.com/lamanno-epfl/pointillviz-registry"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-external"/></svg>Open the registry</a><p class="pb-loop__also">The tool's page names your GitHub account. Optional: <a class="pv-link" href="#orcid">link your ORCID iD</a> to it, before or after.</p></div>
 <div class="pb-loop__panel" role="tabpanel" id="pb-step-7-p" aria-labelledby="pb-step-7" tabindex="0" hidden><h3 class="pb-loop__title">Install</h3><p>It appears in the Tool Store, and PointillViz checks it again before it installs.</p><a class="pv-btn pv-btn--secondary" href="../"><svg aria-hidden="true"><use href="../assets/pv/icons.svg#i-arrow-right"/></svg>Browse the tools</a></div></div>
     </div>
   </section>
@@ -340,6 +342,38 @@ scipy = &quot;*&quot;</code></pre></figure></div>
 <div class="pb-panel" role="tabpanel" id="pb-gate-7-p" aria-labelledby="pb-gate-7" tabindex="0" hidden><p><strong>edge</strong> · Runs with every parameter at its minimum, then at its maximum, without crashing.</p></div>
 <div class="pb-panel" role="tabpanel" id="pb-gate-8-p" aria-labelledby="pb-gate-8" tabindex="0" hidden><p><strong>no_mutation</strong> · Writes nothing into the dataset.</p></div>
     </div>
+  </section>
+
+  <section class="pb-sec" id="orcid" data-tone="blue" aria-labelledby="orcid-h">
+    <h2 class="pb-sec__title" id="orcid-h">Link your ORCID</h2>
+    <p class="pb-sec__lede">Optional. A tool's page names its author and the GitHub account that published it. Link your ORCID iD to that account once, and it stands beside them on every tool you publish.</p>
+    <div class="pb-link st-live" id="orcid-link" data-state="open">
+      <div class="pb-link__pair">
+        <div class="pb-link__acct" data-step="github">
+          <span class="pb-link__disc" aria-hidden="true"><svg class="st-mark st-mark--gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+          <p class="pb-link__name">GitHub</p>
+          <p class="pb-link__line">Opens your pull request.</p>
+          <button class="pv-btn pv-btn--secondary" type="button" data-signin="github">Sign in with GitHub</button>
+          <p class="pb-link__done" data-done hidden></p>
+        </div>
+        <span class="pb-link__wire" aria-hidden="true"></span>
+        <div class="pb-link__acct" data-step="orcid">
+          <span class="pb-link__disc" aria-hidden="true"><svg class="st-mark st-mark--orcid" viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg></span>
+          <p class="pb-link__name">ORCID</p>
+          <p class="pb-link__line">Your record as a researcher.</p>
+          <button class="pv-btn pv-btn--secondary" type="button" data-signin="orcid">Sign in with ORCID</button>
+          <p class="pb-link__done" data-done hidden></p>
+        </div>
+      </div>
+      <p class="pb-link__result" data-result role="status"></p>
+      <p class="pb-link__acts">
+        <button class="pv-btn pv-btn--primary" type="button" data-link hidden>Link them</button>
+        <button class="pb-link__act" type="button" data-unlink hidden>Remove the link</button>
+        <button class="pb-link__act" type="button" data-signout hidden>Sign out</button>
+      </p>
+      <p class="pb-link__small">Sign in with both in this browser, in either order, before or after your pull request. The store keeps the pair you link, with the name on the ORCID record, and nothing else. No PointillViz account is made.</p>
+    </div>
+    <noscript><p class="pb-sec__lede">Linking an ORCID iD needs JavaScript.</p></noscript>
   </section>
 
   <div class="pb-tail">

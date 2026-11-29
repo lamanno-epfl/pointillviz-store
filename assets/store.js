@@ -1,12 +1,14 @@
-/*! store.pointillviz.com · store.js · no dependencies (uses window.PV from pv.js and
- * window.STField from field.js when present)
+/*! store.pointillviz.com · store.js · no dependencies (uses window.PV from pv.js,
+ * window.STField from field.js and window.STRatings from ratings.js when present)
  *
- * Gallery (index.html): search, filters and sort, all in the browser over
+ * Gallery (index.html): search, filters and sort (a button each), all in the browser over
  * data/tools-index.json. The grid arrives pre-rendered by _build/build_store_pages.py,
  * so the page works and reads before this script runs; this script reconciles the grid
  * with the index (the source of truth) and then filters and orders it. The Coming soon
  * cards stay after the tools: search finds them, and a filter hides them. While the
  * pointer rests on a plate (or a plate has keyboard focus) the hero previews that tool.
+ * Three of the orders (Top rated, Most rated, Most downloaded) read the store's service
+ * through ratings.js, and are on offer once it has answered.
  *
  * Tool pages: three views on one bar (Readme, Parameters, Outputs), the test summary
  * in a dialog, and the artwork developed by field.js. A formula wider than its column
@@ -50,6 +52,9 @@
     const tagList = $('#tag-list');
     const outList = $('#out-list');
     const sortBox = $('#sort');
+    const sortPanel = $('#sort-panel');
+    const sortToggle = $('#sort-toggle');
+    const sortNow = $('#sort-now');
     const countEl = $('#count');
     const live = $('#live');
     const empty = $('#empty');
@@ -59,8 +64,15 @@
     const pill = $('#active-filter');
     const pillLabel = $('#active-filter-label');
 
-    const SORTS = { newest: 'newest', name: 'name' };
+    const SORTS = { newest: 'newest', name: 'name', top: 'top', rated: 'rated', downloads: 'downloads' };
     const state = { q: '', tag: '', out: '', sort: 'newest' };
+    // The orders that read the service, each by what it puts first and what settles a
+    // tie: the ranking score (a Bayesian average, so that one 5 does not outrank many
+    // good ratings), the number of ratings, the downloads.
+    const LIVE_SORTS = { top: ['score', 'votes'], rated: ['votes', 'score'], downloads: ['downloads'] };
+    // {tool id: {votes, mean, counts, score, downloads}} once the service has answered;
+    // a tool it leaves out has no ratings and no downloads.
+    let stats = null;
     const toolCells = () => $$('.st-cell:not([data-soon]):not(.st-ghost)', grid);
     let tools = modelFromDom();
     let total = tools.length;
@@ -70,7 +82,8 @@
     /* ---- the model -------------------------------------------------- */
 
     function searchText(t) {
-      return fold([t.name, t.description, t.author, t.id, (t.tags || []).join(' ')].join(' '));
+      const owners = (t.owners || []).map((o) => o.login).join(' ');
+      return fold([t.name, t.description, t.author, owners, t.id, (t.tags || []).join(' ')].join(' '));
     }
 
     // Until the index arrives (or if it cannot), the pre-rendered cards carry
@@ -108,17 +121,28 @@
     const hasOut = (t) => !state.out || outsOf(t).includes(state.out);
 
     // Newest: the day released, then name; tools released together stay A–Z
-    // (as the pre-rendered grid). A–Z: name.
+    // (as the pre-rendered grid). A–Z: name. The orders that read the service put the
+    // highest first, and tools that tie stay as Newest has them; until the service has
+    // answered they are Newest.
     function ordered(list) {
       const byName = (a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+      const byNewest = (a, b) => {
+        const da = a.published.slice(0, 10), db = b.published.slice(0, 10);
+        return da < db ? 1 : da > db ? -1 : byName(a, b);
+      };
       const out = list.slice();
+      const keys = stats && LIVE_SORTS[state.sort];
       if (state.sort === 'name') out.sort(byName);
-      else {
+      else if (keys) {
+        const of = (t, key) => Number((stats[t.id] || {})[key]) || 0;
         out.sort((a, b) => {
-          const da = a.published.slice(0, 10), db = b.published.slice(0, 10);
-          return da < db ? 1 : da > db ? -1 : byName(a, b);
+          for (const key of keys) {
+            const d = of(b, key) - of(a, key);
+            if (d) return d;
+          }
+          return byNewest(a, b);
         });
-      }
+      } else out.sort(byNewest);
       return out;
     }
 
@@ -270,7 +294,12 @@
       };
       $$('.st-opt', tagList).forEach((o) => { const key = fold(o.dataset.tag); paint(o, key === state.tag, tagCount.get(key) || 0); });
       $$('.st-opt', outList).forEach((o) => { const key = o.dataset.out; paint(o, key === state.out, outCount.get(key) || 0); });
-      $$('.st-opt', sortBox).forEach((o) => o.setAttribute('aria-pressed', String(o.value === state.sort)));
+      $$('.st-opt', sortBox).forEach((o) => {
+        const on = o.value === state.sort;
+        o.setAttribute('aria-pressed', String(on));
+        // The button says the order in force.
+        if (on && sortNow) sortNow.textContent = ($('.st-opt__label', o) || o).textContent;
+      });
 
       const filtered = Boolean(q || state.tag || state.out);
       const n = shown.length + soonShown.length;
@@ -287,7 +316,8 @@
         if (pillLabel) pillLabel.textContent = label;
         pill.setAttribute('aria-label', label ? `Remove the filter ${label}` : '');
       }
-      if (toggle) toggle.classList.toggle('is-on', Boolean(state.tag || state.out || state.sort !== 'newest'));
+      if (toggle) toggle.classList.toggle('is-on', Boolean(state.tag || state.out));
+      if (sortToggle) sortToggle.classList.toggle('is-on', state.sort !== 'newest');
       shownCount = n;
       placeEnd();
 
@@ -367,66 +397,80 @@
       });
     }
 
-    /* ---- the filters panel --------------------------------------------- */
+    /* ---- the two panels: filters, and sort ------------------------------- */
 
-    // Beside the button, a press elsewhere closes the panel and does what it does. As
-    // a sheet on a phone, the scrim takes the tap, so nothing under it is opened by it.
-    function outsideDown(e) {
-      if (!panel.contains(e.target) && !toggle.contains(e.target) && e.target !== scrim) closePanel(false);
-    }
-
-    function openPanel() {
-      panel.hidden = false;
-      if (scrim) scrim.hidden = false;
-      toggle.setAttribute('aria-expanded', 'true');
-      doc.addEventListener('pointerdown', outsideDown, true);
-      const first = $('.st-opt[aria-pressed="true"]:not([value])', panel) || $('.st-opt', panel);
-      if (first) first.focus({ preventScroll: true });
-    }
-
-    function closePanel(refocus = true) {
-      if (panel.hidden) return;
-      panel.hidden = true;
-      if (scrim) scrim.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      doc.removeEventListener('pointerdown', outsideDown, true);
-      if (refocus) toggle.focus({ preventScroll: true });
-    }
-
-    if (toggle && panel) {
-      toggle.addEventListener('click', () => { if (panel.hidden) openPanel(); else closePanel(); });
-      panel.addEventListener('click', (e) => {
+    // A button and the panel it opens; one panel is open at a time. Beside its button,
+    // a press elsewhere closes the panel and does what it does. As a sheet on a phone,
+    // the scrim takes the tap, so nothing under it is opened by it.
+    const popovers = [];
+    function popover(button, box, onChoose) {
+      if (!button || !box) return;
+      const outsideDown = (e) => {
+        if (!box.contains(e.target) && !button.contains(e.target) && e.target !== scrim) close(false);
+      };
+      function open() {
+        popovers.forEach((p) => { if (p.box !== box) p.close(false); });
+        box.hidden = false;
+        if (scrim) scrim.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        doc.addEventListener('pointerdown', outsideDown, true);
+        const first = $('.st-opt[aria-pressed="true"]', box) || $('.st-opt', box);
+        if (first) first.focus({ preventScroll: true });
+      }
+      function close(refocus = true) {
+        if (box.hidden) return;
+        box.hidden = true;
+        if (scrim) scrim.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        doc.removeEventListener('pointerdown', outsideDown, true);
+        if (refocus) button.focus({ preventScroll: true });
+      }
+      button.addEventListener('click', () => { if (box.hidden) open(); else close(); });
+      box.addEventListener('click', (e) => {
         const opt = e.target.closest('.st-opt');
-        if (!opt) return;
-        if (opt.dataset.tag !== undefined) {
-          const v = fold(opt.dataset.tag);
-          state.tag = state.tag === v ? '' : v;
-        } else if (opt.dataset.out !== undefined) {
-          state.out = state.out === opt.dataset.out ? '' : opt.dataset.out;
-        } else if (opt.value) {
-          state.sort = SORTS[opt.value] || 'newest';
-        }
-        apply();
+        if (opt) onChoose(opt, close);
       });
       // Arrows walk the options; Tab leaves, and leaving closes.
-      panel.addEventListener('keydown', (e) => {
+      box.addEventListener('keydown', (e) => {
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (!step) return;
-        const opts = $$('.st-opt', panel);
+        const opts = $$('.st-opt', box);
         const i = opts.indexOf(doc.activeElement);
         if (i < 0) return;
         e.preventDefault();
         opts[(i + step + opts.length) % opts.length].focus();
       });
-      panel.addEventListener('focusout', (e) => {
+      box.addEventListener('focusout', (e) => {
         const to = e.relatedTarget;
-        if (to && !panel.contains(to) && !toggle.contains(to)) closePanel(false);
+        if (to && !box.contains(to) && !button.contains(to)) close(false);
       });
-      const closer = $('#filters-close');
-      if (closer) closer.addEventListener('click', () => closePanel());
-      if (scrim) scrim.addEventListener('click', () => closePanel());
-      doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) closePanel(); });
+      const closer = $('.st-filters__close', box);
+      if (closer) closer.addEventListener('click', () => close());
+      popovers.push({ box, close });
     }
+
+    // Filters: a tag and an output, each pressed again to let go; the panel stays open.
+    popover(toggle, panel, (opt) => {
+      if (opt.dataset.tag !== undefined) {
+        const v = fold(opt.dataset.tag);
+        state.tag = state.tag === v ? '' : v;
+      } else if (opt.dataset.out !== undefined) {
+        state.out = state.out === opt.dataset.out ? '' : opt.dataset.out;
+      }
+      apply();
+    });
+    // Sort: one order; choosing it closes the list.
+    popover(sortToggle, sortPanel, (opt, close) => {
+      if (opt.getAttribute('aria-disabled') === 'true') return;
+      state.sort = SORTS[opt.value] || 'newest';
+      apply();
+      close();
+    });
+    if (scrim) scrim.addEventListener('click', () => popovers.forEach((p) => p.close()));
+    doc.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      popovers.forEach((p) => { if (!p.box.hidden) p.close(); });
+    });
 
     /* ---- controls ------------------------------------------------------ */
 
@@ -572,6 +616,22 @@
     readURL();
     if (input) input.value = state.q;
     apply({ animate: false });
+
+    // Ratings and downloads: with them, three more orders. Without the service they
+    // stay unavailable, and a link that asks for one shows Newest.
+    const liveOpts = $$('.st-opt[aria-disabled]', sortBox);
+    const noStats = () => {
+      liveOpts.forEach((o) => { o.title = 'Not available right now'; });
+      if (LIVE_SORTS[state.sort]) { state.sort = 'newest'; apply({ animate: false }); }
+    };
+    if (window.STRatings) {
+      window.STRatings.stats().then((answer) => {
+        if (!answer) { noStats(); return; }
+        stats = answer.tools;
+        liveOpts.forEach((o) => o.removeAttribute('aria-disabled'));
+        if (LIVE_SORTS[state.sort]) apply({ animate: false });
+      });
+    } else noStats();
 
     fetch('data/tools-index.json', { cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })

@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/store.css">
 <script src="../../assets/pv/pv.js" defer></script>
 <script src="../../assets/field.js" defer></script>
+<script src="../../assets/ratings.js" defer onerror="document.documentElement.classList.add('st-norate')"></script>
 <script src="../../assets/store.js" defer onerror="document.documentElement.classList.remove('st-js')"></script>
 <script>document.documentElement.classList.add('st-js');(function(d,m){d.setAttribute('data-view',m?m[1]:'readme')})(document.documentElement,/^#(readme|parameters|outputs)$/.exec(location.hash))</script>
 <noscript><style>.pv-topbar__menu { display: none !important; }</style></noscript>
@@ -87,6 +88,10 @@
       <div class="st-top__words">
         <a class="st-back" href="../../"><svg class="pv-icon" aria-hidden="true"><use href="../../assets/pv/icons.svg#i-arrow-left"/></svg>All tools</a>
         <h1 class="st-title st-top__name"><span class="st-keep">Cell-type</span> contact network</h1>
+        <div class="st-by">
+          <a class="st-by__rating st-live" href="#ratings" data-rating-line title="Rate this tool"><span class="st-stars" data-stars role="img" aria-label="No ratings yet"></span><span data-rating-text>No ratings yet</span></a>
+          <span class="st-by__author">by <b>PointillViz reference tools</b></span>
+        </div>
         <p class="st-top__desc">Which cell types touch which, from a Delaunay triangulation of the cells, as a network and a matrix corrected for abundance.</p>
         <div class="st-get">
           <a class="pv-btn pv-btn--primary pv-btn--lg st-get__btn" href="https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-contact-network-v1.0.0/celltype-contact-network-1.0.0.pvtool" download><svg aria-hidden="true"><use href="../../assets/pv/icons.svg#i-download"/></svg><span class="pv-btn__stack"><span>Download</span> <span class="pv-btn__sub">.pvtool · 35.5 kB</span></span></a>
@@ -171,9 +176,33 @@ The others still count in every share, and the download holds them all.</span></
         </section>
       </div>
       <aside class="st-facts" aria-labelledby="facts-h">
-        <h2 class="pv-sr-only" id="facts-h">Details</h2>
-        <dl class="st-facts__list"><div class="st-facts__row"><dt>Author</dt><dd>PointillViz reference tools</dd></div><div class="st-facts__row"><dt>Version</dt><dd><span class="st-facts__num" translate="no">1.0.0</span></dd></div><div class="st-facts__row"><dt>Published</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div><div class="st-facts__row"><dt>Licence</dt><dd>MIT</dd></div><div class="st-facts__row"><dt>Language</dt><dd>Python</dd></div><div class="st-facts__row"><dt>GPU</dt><dd>Not used</dd></div><div class="st-facts__row"><dt>Needs</dt><dd>a categorical column<br>20+ cells</dd></div></dl>
-        <p class="st-facts__src"><a class="pv-link" href="https://github.com/lamanno-epfl/pointillviz-registry/tree/main/tools/celltype-contact-network">Source in the public registry<svg class="pv-icon" aria-hidden="true"><use href="../../assets/pv/icons.svg#i-external"/></svg></a></p>
+        <section class="st-rate st-live" id="ratings" aria-labelledby="ratings-h" data-tool="celltype-contact-network">
+          <h2 class="pv-sr-only" id="ratings-h">Ratings</h2>
+          <p class="st-rate__top"><span class="st-rate__avg" data-avg></span><span class="st-stars" data-stars role="img" aria-label="No ratings yet"></span><span class="st-rate__n" data-count>0 ratings</span></p>
+          <ul class="st-rate__bars" aria-label="Ratings by score"><li data-bar="5"><span class="st-rate__k">5<span class="pv-sr-only"> stars</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></span><span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li><li data-bar="4"><span class="st-rate__k">4<span class="pv-sr-only"> stars</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></span><span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li><li data-bar="3"><span class="st-rate__k">3<span class="pv-sr-only"> stars</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></span><span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li><li data-bar="2"><span class="st-rate__k">2<span class="pv-sr-only"> stars</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></span><span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li><li data-bar="1"><span class="st-rate__k">1<span class="pv-sr-only"> star</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></span><span class="st-rate__track"><i></i></span><span class="st-rate__c">0</span></li></ul>
+          <div class="st-rate__mine">
+            <p class="st-rate__label" id="rate-label" data-mine-label>Rate this tool</p>
+            <div class="st-rate__pick" role="group" aria-labelledby="rate-label" data-pick><button class="st-rate__star" type="button" data-score="1" aria-pressed="false" aria-label="1 star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></button><button class="st-rate__star" type="button" data-score="2" aria-pressed="false" aria-label="2 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></button><button class="st-rate__star" type="button" data-score="3" aria-pressed="false" aria-label="3 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></button><button class="st-rate__star" type="button" data-score="4" aria-pressed="false" aria-label="4 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></button><button class="st-rate__star" type="button" data-score="5" aria-pressed="false" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L12.1 7.61L18.08 7.87L13.4 11.6L15 17.38L10 14.07L5 17.38L6.6 11.6L1.92 7.87L7.9 7.61z"/></svg></button></div>
+            <p class="st-rate__note" data-note role="status"></p>
+            <div class="st-rate__out" data-out>
+              <p class="st-rate__hint" data-hint>Sign in to rate. No PointillViz account is needed.</p>
+              <p class="st-rate__btns"><button class="st-rate__btn" type="button" data-signin="github"><svg class="st-mark st-mark--gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</button><button class="st-rate__btn" type="button" data-signin="orcid"><svg class="st-mark st-mark--orcid" viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg>ORCID</button></p>
+            </div>
+            <div class="st-rate__in" data-in hidden>
+              <p class="st-rate__who" data-who></p>
+              <p class="st-rate__acts"><button class="st-rate__act" type="button" data-remove hidden>Remove my rating</button><button class="st-rate__act" type="button" data-signout>Sign out</button></p>
+            </div>
+          </div>
+          <details class="st-rate__how">
+            <summary>How ratings work</summary>
+            <p>One rating per account and tool, which you can change or remove. The store keeps the score under a keyed hash of the account, never its name or its id. The sign-in stays in this browser for 30 days, or until you sign out.</p>
+          </details>
+        </section>
+        <div class="st-facts__stick">
+          <h2 class="pv-sr-only" id="facts-h">Details</h2>
+          <dl class="st-facts__list"><div class="st-facts__row"><dt>Author</dt><dd>PointillViz reference tools</dd></div><div class="st-facts__row"><dt>Version</dt><dd><span class="st-facts__num" translate="no">1.0.0</span></dd></div><div class="st-facts__row"><dt>Published</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div><div class="st-facts__row st-live" data-fact="downloads"><dt>Downloads</dt><dd class="st-facts__num">–</dd></div><div class="st-facts__row"><dt>Licence</dt><dd>MIT</dd></div><div class="st-facts__row"><dt>Language</dt><dd>Python</dd></div><div class="st-facts__row"><dt>GPU</dt><dd>Not used</dd></div><div class="st-facts__row"><dt>Needs</dt><dd>a categorical column<br>20+ cells</dd></div></dl>
+          <p class="st-facts__src"><a class="pv-link" href="https://github.com/lamanno-epfl/pointillviz-registry/tree/main/tools/celltype-contact-network">Source in the public registry<svg class="pv-icon" aria-hidden="true"><use href="../../assets/pv/icons.svg#i-external"/></svg></a></p>
+        </div>
       </aside>
     </div>
   </div>
