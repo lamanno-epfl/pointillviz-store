@@ -584,8 +584,11 @@ body {
   color: var(--pv-text-2);
   transition: color var(--pv-dur-hover) ease, background-color var(--pv-dur-hover) ease;
 }
-/* Tablets: the bar tightens, so that the four links, Paper's "Coming soon"
-   and the docs' theme toggle keep to one line from 760 px. */
+/* A link that is a mark (GitHub): the mark takes the link's colour, and the
+   link's aria-label names it. */
+.pv-topbar__nav a svg { flex: none; width: 18px; height: 18px; }
+/* Tablets: the bar tightens, so that the four links, the GitHub mark and the
+   docs' theme toggle keep to one line from 760 px. */
 @media (min-width: 760px) and (max-width: 1023.98px) {
   .pv-topbar__inner { gap: var(--pv-space-4); }
   .pv-topbar__nav a { padding-inline: 9px; }
@@ -755,6 +758,7 @@ body {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+.pv-drawer__name svg { flex: none; width: 20px; height: 20px; }
 .pv-drawer__nav a:is([aria-current="page"], [aria-current="true"]) .pv-drawer__name::after {
   content: "";
   width: 6px;
@@ -1141,11 +1145,11 @@ html.pv-scroll-lock { overflow: hidden; }
   opacity: 0.72;
 }
 
-/* Placeholder links (data-placeholder): the "Coming soon" state is visible,
-   never a surprise, and pv.js answers the click with a toast. A button shows
-   it as a chip after its name, or under its name when it has a .pv-btn__stack
-   (then it takes no chip). Anywhere else, write <span class="pv-soon">Coming
-   soon</span>. */
+/* Placeholder links (data-placeholder): pv.js answers the click with a toast.
+   A button shows the "Coming soon" state as a chip after its name, or under
+   its name when it has a .pv-btn__stack (then it takes no chip). A link of
+   the top bar or the drawer (Paper) shows its name alone. Anywhere else,
+   write <span class="pv-soon">Coming soon</span>. */
 .pv-btn[data-placeholder]:not(.pv-btn--cite)::after { content: "Coming soon"; }
 .pv-btn[data-placeholder]:has(> .pv-btn__stack)::after { content: none; }
 .pv-btn[data-placeholder] .pv-btn__sub { color: var(--pv-text-3); opacity: 1; }
@@ -1162,19 +1166,6 @@ html.pv-scroll-lock { overflow: hidden; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* Paper in the top bar and the drawer. */
-.pv-topbar__nav a[data-placeholder]::after,
-.pv-drawer__nav a[data-placeholder] .pv-drawer__name::before {
-  content: "Coming soon";
-  font: 500 var(--pv-text-2xs) / 1 var(--pv-font-mono);
-  letter-spacing: var(--pv-track-cap);
-  padding: 3px 6px;
-  border-radius: var(--pv-radius-pill);
-  color: var(--pv-text-3);
-  border: 1px solid var(--pv-line);
-  white-space: nowrap;
-}
-.pv-drawer__nav a[data-placeholder] .pv-drawer__name::before { order: 2; }
 
 /* -- Eyebrow chip -------------------------------------------------------------
    One per page, in a hero, carrying real information (field · subject). */
