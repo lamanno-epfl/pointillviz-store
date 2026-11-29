@@ -1330,7 +1330,6 @@ def build(index_ref: str, registry: str, out_root: str) -> dict:
                 changed += 1
 
     data = {
-        "schema": 2,
         "source": "the PointillViz tool registry's index.json, latest version of each tool",
         "count": len(tools),
         "gate_order": GATE_ORDER,
