@@ -448,17 +448,18 @@ html:not(.st-js) .st-live, .st-norate .st-live { display: none !important; }
 .st-empty__text { max-width: 44ch; color: var(--pv-text-2); }
 .st-empty .pv-btn { margin-top: 10px; }
 
-/* The closing block: one link and one honest line. Beside the last plates when they
-   leave room, as a slim band of its own when they do not. */
+/* The closing block: the way to publishing as a button, a small button that opens a
+   note on authors and ratings, and one honest line. Beside the last plates when they
+   leave room, as a band of its own when they do not. */
 .st-end {
   position: relative;
   grid-column: var(--st-end-col, 1 / -1);
   align-self: end;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px 32px;
+  gap: 14px 32px;
   padding-top: 22px;
 }
 .st-end::before {
@@ -473,18 +474,82 @@ html:not(.st-js) .st-live, .st-norate .st-live { display: none !important; }
 /* Beside plates it sits on the foot of their artwork: the height of a name above the row's end. */
 .st-end--beside { margin-bottom: 36px; margin-inline-start: clamp(10px, 1.6vw, 26px); }
 .st-end:has(.st-safety:target) { grid-column: 1 / -1; margin-inline-start: 0; }
-.st-end__publish {
+.st-end__acts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.st-end__publish svg { transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .st-end__publish:hover svg { transform: translateX(3px); }
+}
+/* Authors and ratings: a small button, and the note it opens above itself. At the foot
+   of the page that is where there is room, and nothing moves when it opens. */
+.st-aboutbtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  color: var(--pv-text);
+  min-height: 36px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--pv-line-2);
+  border-radius: var(--pv-radius-pill);
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pv-text-2);
+  transition: border-color var(--pv-dur-hover) ease, color var(--pv-dur-hover) ease;
 }
-.st-end__publish .pv-icon { width: 17px; height: 17px; color: var(--pv-text-2); transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+.st-aboutbtn svg { width: 12px; height: 12px; transition: transform var(--pv-dur-ui) var(--pv-ease-out); }
+.st-aboutbtn[aria-expanded="true"] { border-color: var(--pv-accent); color: var(--pv-text); }
+.st-aboutbtn svg { transform: rotate(180deg); }
+.st-aboutbtn[aria-expanded="true"] svg { transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .st-end__publish:hover .pv-icon { transform: translateX(3px); }
+  .st-aboutbtn:hover { border-color: color-mix(in srgb, var(--pv-text) 45%, transparent); color: var(--pv-text); }
+}
+.st-about {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  width: min(540px, calc(100vw - 2 * var(--pv-gutter)));
+  padding: 14px 18px 14px 14px;
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius-lg);
+  background: #0D0F1E;
+  box-shadow: var(--pv-shadow-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pv-text-2);
+  transform-origin: 24% 100%;
+  animation: st-pop-up 200ms var(--pv-ease-out);
+}
+@keyframes st-pop-up {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.st-about[hidden] { display: none; }
+.st-about__list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.st-about__list li { position: relative; padding-inline-start: 16px; text-wrap: pretty; }
+.st-about__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pv-accent);
+}
+.st-about__list b { font-weight: 600; color: var(--pv-text); }
+/* Without scripts the note is simply there, where its button would be (the design
+   system hides every [hidden] element for good, hence the !important). */
+html:not(.st-js) .st-aboutbtn { display: none; }
+html:not(.st-js) .st-about[hidden] {
+  display: block !important;
+  position: static;
+  flex-basis: 100%;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  animation: none;
 }
 .st-safety { min-width: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--pv-text-2); scroll-margin-top: 170px; }
 .st-safety:focus { outline: none; }
@@ -2452,9 +2517,9 @@ body.st-page--soon { display: flex; flex-direction: column; }
 
 /* Reduced motion: the travel tokens are already zero; cancel the rest. */
 @media (prefers-reduced-motion: reduce) {
-  .st-card__art img, .st-howto .pv-icon, .st-back .pv-icon, .st-end__publish .pv-icon, .st-tabs, .st-tabs__ind, .st-fold__chev,
+  .st-card__art img, .st-howto .pv-icon, .st-back .pv-icon, .st-end__publish svg, .st-aboutbtn svg, .st-tabs, .st-tabs__ind, .st-fold__chev,
   .st-rate__track i, .st-rate__star, .st-rate__how summary::after, .pb-link__disc { transition: none; }
-  .st-filters, .st-safety:target .st-safety__full, .st-js[data-view-live] .st-panel { animation: none; }
+  .st-filters, .st-safety:target .st-safety__full, .st-about, .st-js[data-view-live] .st-panel { animation: none; }
   .st-bar__name, .st-bar__dl { transition-duration: 0s; }
   .st-hero .st-hero__words, .st-hero .st-now { transition: none !important; }
 }

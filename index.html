@@ -304,8 +304,18 @@
           <p class="st-empty__text" id="empty-text">Try a broader search, or clear the filter.</p>
           <button class="pv-btn pv-btn--secondary" type="button" id="empty-action">Clear search and filters</button>
         </div>
-        <div class="st-end" id="end" role="group" aria-label="Publishing and safety">
-          <a class="st-end__publish" href="publish/">Build &amp; publish a tool<svg class="pv-icon" aria-hidden="true"><use href="assets/pv/icons.svg#i-arrow-right"/></svg></a>
+        <div class="st-end" id="end" role="group" aria-label="Publishing, accounts and safety">
+          <div class="st-end__acts">
+            <a class="pv-btn pv-btn--primary st-end__publish" href="publish/">Build &amp; publish a tool<svg aria-hidden="true"><use href="assets/pv/icons.svg#i-arrow-right"/></svg></a>
+            <button class="st-aboutbtn" id="about-toggle" type="button" aria-expanded="false" aria-controls="about">Authors and ratings<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+            <div class="st-about" id="about" hidden>
+              <ul class="st-about__list">
+                <li><b>Authors.</b> Each tool names the GitHub account that published it. Its author can also <a class="pv-link" href="publish/#orcid">link an ORCID iD</a>, which is then shown beside it.</li>
+                <li><b>Ratings.</b> To rate a tool from 1 to 5, sign in with GitHub or ORCID. Your id is hashed, not recorded.</li>
+                <li><b>No extra account.</b> No separate PointillViz account is needed.</li>
+              </ul>
+            </div>
+          </div>
           <div class="st-safety" id="safety" tabindex="-1">
             <p class="st-safety__line">A tool is arbitrary code, and it runs with your privileges. <a class="pv-link" href="#safety">Read the safety note</a></p>
             <p class="st-safety__full"><b>A tool is arbitrary code.</b> An installed tool runs on your computer with the privileges of whoever started PointillViz, like any script you download. The gates report what a tool reaches for; they cannot stop it, and passing them says nothing about whether the code is safe. Each tool’s page links to its source in the public registry: read it before you install.</p>

@@ -14,7 +14,7 @@ iDs, from the store's own service (see Ratings, downloads and ORCID links).
 
 | Path | What it is |
 |---|---|
-| `index.html` | The gallery: a hero with the field of points, search, the Filters button (shared tags and outputs, in a panel) and the Sort button (Newest, Top rated, Most rated, Most downloaded, A–Z), the plates, then a Coming soon card per announced tool, one link to Build & publish and the safety line. Written by hand, except the regions between `<!-- store:… -->` markers, which `_build/build_store_pages.py` fills. |
+| `index.html` | The gallery: a hero with the field of points, search, the Filters button (shared tags and outputs, in a panel) and the Sort button (Newest, Top rated, Most rated, Most downloaded, A–Z), the plates, then a Coming soon card per announced tool, and the closing block: the Build & publish button, a small button that opens a note on authors and ratings, and the safety line. Written by hand, except the regions between `<!-- store:… -->` markers, which `_build/build_store_pages.py` fills. |
 | `tools/<id>/index.html` | One page per tool, so every tool has its own address, and a Coming soon page (its name and one line) per announced tool. Under the name: the tool's rating, its author and the GitHub account that published it; beside the views: the rating box and the details. Generated. |
 | `publish/index.html` | Build & publish: the author's loop, publishing by pull request to the public registry, the gates, and the box that links an ORCID iD to a GitHub account. Written by hand. |
 | `404.html` | The page GitHub Pages shows for a missing address. Written by hand, except its logos (`<!-- store:logo-* -->`), which `_build/build_store_pages.py` fills as data URIs. |

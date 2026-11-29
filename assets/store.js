@@ -343,10 +343,36 @@
       const box = endBox.parentElement;
       const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length;
       const free = shownCount ? (cols - (shownCount % cols)) % cols : 0;
-      endBox.classList.toggle('st-end--beside', free > 0);
-      endBox.style.setProperty('--st-end-col', free ? `span ${free}` : '1 / -1');
+      // Beside the last plates only where two columns or more are left: one is too narrow for it.
+      const beside = free >= 2;
+      endBox.classList.toggle('st-end--beside', beside);
+      endBox.style.setProperty('--st-end-col', beside ? `span ${free}` : '1 / -1');
     }
     window.addEventListener('resize', placeEnd, { passive: true });
+
+    // The note on authors and ratings: a small button opens it above itself; a press
+    // elsewhere or Escape closes it.
+    const aboutBtn = $('#about-toggle');
+    const aboutBox = $('#about');
+    if (aboutBtn && aboutBox) {
+      const outside = (e) => { if (!aboutBox.contains(e.target) && !aboutBtn.contains(e.target)) closeAbout(); };
+      const closeAbout = () => {
+        aboutBox.hidden = true;
+        aboutBtn.setAttribute('aria-expanded', 'false');
+        doc.removeEventListener('pointerdown', outside, true);
+      };
+      aboutBtn.addEventListener('click', () => {
+        if (!aboutBox.hidden) { closeAbout(); return; }
+        aboutBox.hidden = false;
+        aboutBtn.setAttribute('aria-expanded', 'true');
+        doc.addEventListener('pointerdown', outside, true);
+      });
+      doc.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || aboutBox.hidden) return;
+        closeAbout();
+        aboutBtn.focus({ preventScroll: true });
+      });
+    }
 
     /* ---- FLIP: cards travel to their new places ----------------------- */
 
