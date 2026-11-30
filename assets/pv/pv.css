@@ -816,8 +816,9 @@ html.pv-scroll-lock { overflow: hidden; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "brand sites"
-    "pub   copy";
+    "brand   sites"
+    "pub     copy"
+    "license license";
   gap: var(--pv-space-8) var(--pv-space-10);
   align-items: start;
   max-width: calc(var(--pv-page-wide) + 2 * var(--pv-gutter));
@@ -887,14 +888,36 @@ html.pv-scroll-lock { overflow: hidden; }
   line-height: 1.55;
 }
 .pv-footer__pub cite { font-style: normal; color: var(--pv-text-2); }
-.pv-footer__pub a {
+.pv-footer__pub a,
+.pv-footer__license a {
   padding-block: 3px;            /* a 24 px target on the line */
   color: var(--pv-text-2);
   text-decoration: underline;
   text-decoration-color: var(--pv-line-2);
   text-underline-offset: 3px;
 }
-.pv-footer__pub a:active { color: var(--pv-text); }
+.pv-footer__pub a:active,
+.pv-footer__license a:active { color: var(--pv-text); }
+/* The license notice, last and across the footer under a dotted rule like the
+   footer's own; its lines stop at about 100 characters. */
+.pv-footer__license {
+  grid-area: license;
+  position: relative;
+  margin: 0;
+  padding-top: var(--pv-space-6);
+  padding-right: max(0px, calc(100% - 100ch));
+  color: var(--pv-text-3);
+  line-height: 1.6;
+}
+.pv-footer__license::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-image: radial-gradient(circle at center, var(--pv-dot) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+}
 .pv-footer__copy {
   grid-area: copy;
   align-self: end;
@@ -904,11 +927,12 @@ html.pv-scroll-lock { overflow: hidden; }
   white-space: nowrap;
 }
 /* Phones: the brand and the copyright on one row, the three sites in one row
-   (their names only: the hosts are in the drawer), then the publication. */
+   (their names only: the hosts are in the drawer), then the publication and
+   the license. */
 @media (max-width: 759.98px) {
   .pv-footer__inner {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand copy" "sites sites" "pub pub";
+    grid-template-areas: "brand copy" "sites sites" "pub pub" "license license";
     align-items: center;
     gap: 18px 16px;
     padding-top: 28px;
